@@ -36,6 +36,14 @@ p{margin:0 0 10px}
 .sbox{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .sbox input{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .sbox input:focus{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
+.qrow{position:relative}.qrow input{padding-right:64px}
+.mic{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:48px;height:42px;border-radius:12px;border:0;background:var(--ice);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.mic svg{width:24px;height:24px}.mic .on{display:none}
+.mic[aria-pressed=true]{background:var(--red);color:#fff;animation:pulse 1.2s ease-in-out infinite}
+.mic[aria-pressed=true] .off{display:none}.mic[aria-pressed=true] .on{display:block}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.mic[aria-pressed=true]{animation:none}}
+#micmsg{min-height:0;margin:6px 2px 0;font-size:14px;color:var(--soft)}#micmsg:empty{display:none}
 .hint{font-size:13px;color:var(--soft);margin:6px 2px 0}
 #res{margin:10px 0 0}
 .hit{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer;min-height:44px}
@@ -132,8 +140,10 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 
 <div class="wrap">
 <div class="sbox">
-<label for="q" class="hint" style="display:block;margin:0 2px 6px">Søk i alt: mat, bar, heis, apotek, ord … Mikrofonen på tastaturet virker også.</label>
-<input id="q" type="search" placeholder="Søk, eller snakk inn" autocomplete="off">
+<label for="q" class="hint" style="display:block;margin:0 2px 6px">Søk i alt: mat, bar, heis, apotek, ord … Trykk på mikrofonen og si det.</label>
+<div class="qrow"><input id="q" type="search" placeholder="Søk, eller snakk inn" autocomplete="off">
+<button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Snakk inn søket" hidden><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div>
+<p id="micmsg" role="status"></p>
 <div id="res"></div>
 </div>
 
@@ -496,11 +506,42 @@ const NAMES = {idag:"Dagsplan", ski:"Ski", mat:"Mat", bo:"Reise", sprak:"Språk"
 $("q").addEventListener("input", () => {
   const w = fold($("q").value).split(/\s+/).filter(x => x.length > 1);
   if (!w.length) { $("res").innerHTML = ""; return; }
-  const hits = IDX.filter(e => w.every(x => e.f.includes(x))).slice(0, 12);
+  let hits = IDX.filter(e => w.every(x => e.f.includes(x)));
+  if (!hits.length) {
+    const STOP = new Set(fold("hvor hva hvem hvordan når er det den de en et ei og i på til fra med for om vi oss jeg du kan skal vil finnes finne nærmeste nær her noen noe litt en god gode beste anbefal anbefaler tips har ha som så at av å").split(" "));
+    const k = w.filter(x => !STOP.has(x) && x.length > 2);
+    hits = IDX.map(e => [e, k.filter(x => e.f.includes(x)).length]).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1]).map(a => a[0]);
+  }
+  hits = hits.slice(0, 12);
   $("res").innerHTML = hits.length
    ? hits.map((h, n) => `<button type="button" class="hit" data-n="${IDX.indexOf(h)}"><span class="tag">${NAMES[h.tab]}</span><b>${esc(h.t)}</b><small>${esc(h.s)}</small></button>`).join("")
    : `<p class="hint">Fant ingenting på det. Prøv et annet ord, eller bruk «Nær oss akkurat nå» under Mat.</p>`;
 });
+/* mikrofon */
+(() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  const btn = $("mic"), msg = $("micmsg"); btn.hidden = false;
+  let rec = null;
+  const stop = () => { btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Snakk inn søket"); rec = null; };
+  btn.addEventListener("click", () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = "nb-NO"; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onstart = () => { btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Stopp"); msg.textContent = "Snakk nå …"; };
+    rec.onresult = ev => {
+      const t = [...ev.results].map(r => r[0].transcript).join(" ");
+      $("q").value = t; $("q").dispatchEvent(new Event("input"));
+    };
+    rec.onerror = ev => {
+      msg.textContent = ev.error === "not-allowed" || ev.error === "service-not-allowed"
+        ? "Mikrofonen er ikke tillatt. Gi nettleseren lov til mikrofonen, eller bruk mikrofonen på tastaturet."
+        : ev.error === "no-speech" ? "Hørte ingenting. Trykk og prøv igjen." : "Mikrofonen virket ikke. Bruk mikrofonen på tastaturet.";
+      stop();
+    };
+    rec.onend = () => { if (msg.textContent === "Snakk nå …") msg.textContent = ""; stop(); };
+    try { rec.start(); } catch (e) { stop(); }
+  });
+})();
 $("res").addEventListener("click", e => {
   const b = e.target.closest(".hit"); if (!b) return;
   const h = IDX[+b.dataset.n];
