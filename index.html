@@ -153,7 +153,10 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 <div class="btns" style="margin:0 0 6px"><a class="btn red" href="#ski" data-t="ski">Skikart</a></div>
 <h2 id="ideah">Hva har vi lyst til?</h2>
 <p class="hint" style="margin:-4px 2px 10px">Forslag, ikke en plan. Velg det dere har lyst til den dagen.</p>
+<div class="chips" id="whochips"></div>
 <div class="chips" id="ideachips"></div>
+<div id="tips"></div>
+<div id="meet"></div>
 <div id="idealist"></div>
 <h2>Det som ligger fast</h2>
 <div id="days"></div>
@@ -246,45 +249,61 @@ const DAYS = [
   i:["Utsjekk i Seefeld kl. 10–12. Kjør senest ca. kl. 12.30, ca. 2 timer via Garmisch-Partenkirchen.","Vær på lufthavnen ca. kl. 15 og lever leiebilen.","Fly SK 4760 fra München kl. 17.05 (terminal 1), lander i Oslo kl. 19.25."]}
 ];
 
+const TIPS = {
+ "Kitzbühel": {
+  ski:["Begynn på Hahnenkamm og finn formen i de blå bakkene.","Ta Kitzbüheler Horn en soldag. Best for snowboard.","Ta skisafarien til Resterhöhe en dag med godt vær, og start tidlig."],
+  uten:["Ta gondolen opp til Hahnenkamm og spis lunsj med de andre på Hochkitzbühel.","Gå vinterturen rundt Schwarzsee.","Gamlebyen og museet, eller Aquarena en grå dag."]},
+ "Seefeld": {
+  ski:["Rosshütte og Härmelekopf, det største anlegget.","Gschwandtkopf en rolig dag med bare blå bakker.","Prøv en time langrenn. Seefeld er kjent for det."],
+  uten:["Ta standseilbanen opp og spis lunsj med de andre på Panoramarestaurant Rosshütte.","Gå til Wildmoosalm og få varm sjokolade.","Hestekjøring med slede, eller Olympiabad en grå dag."]},
+ "Dagstur": {
+  ski:["Axamer Lizum hvis dere vil prøve et nytt område med snillere bakker."],
+  uten:["Innsbruck med Det gylne tak og gamlebyen. Fin dag for alle fire sammen."]}
+};
+const TOGETHER = ["14. februar er valentinsdag. Bestill middag i god tid.","Aking i Kirchberg en kveld, alle fire.","Én dag i Innsbruck sammen mens dere bor i Seefeld."];
 /* forslag: p = sted, g = gruppe, n = navn, t = tekst, q = kartsøk */
 const IDEAS = [
- {p:"Kitzbühel", g:"Ski og snowboard", n:"Hahnenkamm", t:"Hahnenkammbahn rett fra byen. Rolige blå runder rundt Hahnenkamm og Ehrenbachhöhe, fint første dag.", q:"Hahnenkammbahn Kitzbühel"},
- {p:"Kitzbühel", g:"Ski og snowboard", n:"Kitzbüheler Horn", t:"Solrikt, brede bakker og færre folk. Godt for snowboard.", q:"Hornbahn Kitzbühel"},
- {p:"Kitzbühel", g:"Ski og snowboard", n:"Skisafari til Resterhöhe", t:"3S-banen fra Pengelstein over til Jochberg og videre til Resterhöhe. Start tidlig, det er langt hjem.", q:"3S Bahn Kitzbühel"},
- {p:"Kitzbühel", g:"Ski og snowboard", n:"Streif", t:"Se starthuset til den berømte utforløypa, og ta familieløypa rundt de bratteste partiene.", q:"Streif Starthaus Kitzbühel"},
- {p:"Kitzbühel", g:"Uten ski", n:"Gamlebyen", t:"Bilfri gamleby med butikker og kafeer.", q:"Altstadt Kitzbühel"},
- {p:"Kitzbühel", g:"Uten ski", n:"Gondolen opp til Hahnenkamm", t:"Fotgjengerbillett opp, og møt de andre til lunsj på Hochkitzbühel.", q:"Hahnenkammbahn Kitzbühel"},
- {p:"Kitzbühel", g:"Uten ski", n:"Schwarzsee", t:"Vintertur rundt den frosne sjøen med utsikt mot Wilder Kaiser.", q:"Schwarzsee Kitzbühel"},
- {p:"Kitzbühel", g:"Uten ski", n:"Aquarena", t:"Basseng og badstue midt i byen. Fint en grå dag.", q:"Aquarena Kitzbühel"},
- {p:"Kitzbühel", g:"Lunsj i bakken", n:"Hochkitzbühel", t:"Ved toppstasjonen på Hahnenkamm, også for de uten ski. Åpent til kl. 23 på fredager.", q:"Hochkitzbühel"},
- {p:"Kitzbühel", g:"Lunsj i bakken", n:"Sonnbühel", t:"Stor solterrasse på Hahnenkamm. Bestill plass.", q:"Sonnbühel Kitzbühel"},
- {p:"Kitzbühel", g:"Lunsj i bakken", n:"Berggasthof Resterhöhe", t:"Den eldste skihytta i området, fin stopp på skisafarien.", q:"Berggasthof Resterhöhe"},
- {p:"Kitzbühel", g:"Middag", n:"Huberbräu Stüberl", t:"Tradisjonelt og koselig. De tar ikke bordbestilling, så kom tidlig.", q:"Huberbräu Stüberl Kitzbühel"},
- {p:"Kitzbühel", g:"Middag", n:"Eggerwirt", t:"Gammelt vertshus fra 1658. Bestill bord. Fint på valentinsdagen 14. februar.", q:"Eggerwirt Kitzbühel"},
- {p:"Kitzbühel", g:"Middag", n:"Wirtshaus Zum Spitaltor", t:"Tyrolsk husmannskost i sentrum.", q:"Wirtshaus Zum Spitaltor Kitzbühel"},
- {p:"Kitzbühel", g:"Afterski og kveld", n:"The Londoner", t:"Den kjente afterskibaren i sentrum.", q:"The Londoner Kitzbühel"},
- {p:"Kitzbühel", g:"Afterski og kveld", n:"KitznBar", t:"Livlig bar i gamlebyen.", q:"KitznBar Kitzbühel"},
- {p:"Kitzbühel", g:"Afterski og kveld", n:"Club Take Five", t:"Hinterstadt 22, rett ved leiligheten.", q:"Club Take Five Kitzbühel"},
- {p:"Seefeld", g:"Ski og snowboard", n:"Rosshütte og Härmelekopf", t:"Det største anlegget, opp til 2 064 moh.", q:"Rosshütte Seefeld"},
- {p:"Seefeld", g:"Ski og snowboard", n:"Gschwandtkopf", t:"Rolige blå bakker rett ved sentrum. Gratis skibuss mellom anleggene.", q:"Gschwandtkopf Seefeld"},
- {p:"Seefeld", g:"Ski og snowboard", n:"Langrenn", t:"Prøvetime i langrenn. Seefeld har over 240 km løyper.", q:"Langlaufschule Seefeld"},
- {p:"Seefeld", g:"Uten ski", n:"Seekirchl", t:"Det lille kapellet som er Seefelds kjennemerke.", q:"Seekirchl Seefeld"},
- {p:"Seefeld", g:"Uten ski", n:"Wildmoosalm", t:"Vintervandring til alpehytta med varm sjokolade og Kaiserschmarrn.", q:"Wildmoosalm Seefeld"},
- {p:"Seefeld", g:"Uten ski", n:"Hestekjøring", t:"Slede med hest gjennom snølandskapet.", q:"Pferdeschlittenfahrt Seefeld"},
- {p:"Seefeld", g:"Uten ski", n:"Olympiabad", t:"Basseng og badstue. Fint en grå dag.", q:"Olympiabad Seefeld"},
- {p:"Seefeld", g:"Lunsj i bakken", n:"Panoramarestaurant Rosshütte", t:"Nås med standseilbanen, også uten ski.", q:"Panoramarestaurant Rosshütte"},
- {p:"Seefeld", g:"Lunsj i bakken", n:"Sonnenalm", t:"På Gschwandtkopf.", q:"Sonnenalm Gschwandtkopf Seefeld"},
- {p:"Seefeld", g:"Lunsj i bakken", n:"Skialm", t:"Enkel og god skihytte.", q:"Skialm Seefeld"},
- {p:"Seefeld", g:"Middag", n:"Strandperle", t:"Ved Wildsee.", q:"Strandperle Seefeld"},
- {p:"Seefeld", g:"Middag", n:"Triendlsäge Waldgasthaus", t:"Koselig i skogen. Bestill bord.", q:"Triendlsäge Seefeld"},
- {p:"Seefeld", g:"Middag", n:"Tiroler Weinstube", t:"Tyrolsk mat og vin i sentrum.", q:"Tiroler Weinstube Seefeld"},
- {p:"Seefeld", g:"Middag", n:"Hotel Seelos", t:"Litt finere. Bestill bord.", q:"Hotel Seelos Seefeld"},
- {p:"Seefeld", g:"Afterski og kveld", n:"Sportalm Schirmbar", t:"Ved dalstasjonen til Rosshütte.", q:"Sportalm Seefeld"},
- {p:"Seefeld", g:"Afterski og kveld", n:"Schneebar", t:"Afterski i sentrum.", q:"Schneebar Seefeld"},
- {p:"Dagstur", g:"Fra Seefeld", n:"Innsbruck", t:"25–30 minutter med bil. Det gylne tak, gamlebyen og handlegata Maria-Theresien-Straße.", q:"Goldenes Dachl Innsbruck"},
- {p:"Dagstur", g:"Fra Seefeld", n:"Nordkette-banen", t:"Fra Innsbruck sentrum til over 2 000 moh. Utsikt over hele Inndalen. Bakkene er bratte.", q:"Nordkettenbahnen Innsbruck"},
- {p:"Dagstur", g:"Fra Seefeld", n:"Axamer Lizum", t:"Snillere skibakker, ca. 40 km fra Seefeld.", q:"Axamer Lizum"},
- {p:"Dagstur", g:"På hjemveien", n:"Garmisch-Partenkirchen", t:"Lunsj i den bayerske byen hvis dere drar tidlig fra Seefeld 20. februar.", q:"Garmisch-Partenkirchen Zentrum"}
+ {w:"ski", p:"Kitzbühel", g:"Ski og snowboard", n:"Hahnenkamm", t:"Hahnenkammbahn rett fra byen. Rolige blå runder rundt Hahnenkamm og Ehrenbachhöhe, fint første dag.", q:"Hahnenkammbahn Kitzbühel"},
+ {w:"ski", p:"Kitzbühel", g:"Ski og snowboard", n:"Kitzbüheler Horn", t:"Solrikt, brede bakker og færre folk. Godt for snowboard.", q:"Hornbahn Kitzbühel"},
+ {w:"ski", p:"Kitzbühel", g:"Ski og snowboard", n:"Skisafari til Resterhöhe", t:"3S-banen fra Pengelstein over til Jochberg og videre til Resterhöhe. Start tidlig, det er langt hjem.", q:"3S Bahn Kitzbühel"},
+ {w:"ski", p:"Kitzbühel", g:"Ski og snowboard", n:"Streif", t:"Se starthuset til den berømte utforløypa, og ta familieløypa rundt de bratteste partiene.", q:"Streif Starthaus Kitzbühel"},
+ {w:"uten", p:"Kitzbühel", g:"Uten ski", n:"Gamlebyen", t:"Bilfri gamleby med butikker og kafeer.", q:"Altstadt Kitzbühel"},
+ {w:"uten", p:"Kitzbühel", g:"Uten ski", n:"Gondolen opp til Hahnenkamm", t:"Fotgjengerbillett opp, og møt de andre til lunsj på Hochkitzbühel.", q:"Hahnenkammbahn Kitzbühel"},
+ {w:"uten", p:"Kitzbühel", g:"Uten ski", n:"Schwarzsee", t:"Vintertur rundt den frosne sjøen med utsikt mot Wilder Kaiser.", q:"Schwarzsee Kitzbühel"},
+ {w:"uten", p:"Kitzbühel", g:"Uten ski", n:"Aquarena", t:"Basseng og badstue midt i byen. Fint en grå dag.", q:"Aquarena Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Lunsj i bakken", n:"Hochkitzbühel", t:"Ved toppstasjonen på Hahnenkamm, også for de uten ski. Åpent til kl. 23 på fredager.", q:"Hochkitzbühel"},
+ {w:"ski", p:"Kitzbühel", g:"Lunsj i bakken", n:"Sonnbühel", t:"Stor solterrasse på Hahnenkamm. Bestill plass.", q:"Sonnbühel Kitzbühel"},
+ {w:"ski", p:"Kitzbühel", g:"Lunsj i bakken", n:"Berggasthof Resterhöhe", t:"Den eldste skihytta i området, fin stopp på skisafarien.", q:"Berggasthof Resterhöhe"},
+ {w:"begge", p:"Kitzbühel", g:"Middag", n:"Huberbräu Stüberl", t:"Tradisjonelt og koselig. De tar ikke bordbestilling, så kom tidlig.", q:"Huberbräu Stüberl Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Middag", n:"Eggerwirt", t:"Gammelt vertshus fra 1658. Bestill bord. Fint på valentinsdagen 14. februar.", q:"Eggerwirt Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Middag", n:"Wirtshaus Zum Spitaltor", t:"Tyrolsk husmannskost i sentrum.", q:"Wirtshaus Zum Spitaltor Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Afterski og kveld", n:"The Londoner", t:"Den kjente afterskibaren i sentrum.", q:"The Londoner Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Afterski og kveld", n:"KitznBar", t:"Livlig bar i gamlebyen.", q:"KitznBar Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Afterski og kveld", n:"Club Take Five", t:"Hinterstadt 22, rett ved leiligheten.", q:"Club Take Five Kitzbühel"},
+ {w:"ski", p:"Seefeld", g:"Ski og snowboard", n:"Rosshütte og Härmelekopf", t:"Det største anlegget, opp til 2 064 moh.", q:"Rosshütte Seefeld"},
+ {w:"ski", p:"Seefeld", g:"Ski og snowboard", n:"Gschwandtkopf", t:"Rolige blå bakker rett ved sentrum. Gratis skibuss mellom anleggene.", q:"Gschwandtkopf Seefeld"},
+ {w:"ski", p:"Seefeld", g:"Ski og snowboard", n:"Langrenn", t:"Prøvetime i langrenn. Seefeld har over 240 km løyper.", q:"Langlaufschule Seefeld"},
+ {w:"uten", p:"Seefeld", g:"Uten ski", n:"Seekirchl", t:"Det lille kapellet som er Seefelds kjennemerke.", q:"Seekirchl Seefeld"},
+ {w:"uten", p:"Seefeld", g:"Uten ski", n:"Wildmoosalm", t:"Vintervandring til alpehytta med varm sjokolade og Kaiserschmarrn.", q:"Wildmoosalm Seefeld"},
+ {w:"uten", p:"Seefeld", g:"Uten ski", n:"Hestekjøring", t:"Slede med hest gjennom snølandskapet.", q:"Pferdeschlittenfahrt Seefeld"},
+ {w:"uten", p:"Seefeld", g:"Uten ski", n:"Olympiabad", t:"Basseng og badstue. Fint en grå dag.", q:"Olympiabad Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Lunsj i bakken", n:"Panoramarestaurant Rosshütte", t:"Nås med standseilbanen, også uten ski.", q:"Panoramarestaurant Rosshütte"},
+ {w:"ski", p:"Seefeld", g:"Lunsj i bakken", n:"Sonnenalm", t:"På Gschwandtkopf.", q:"Sonnenalm Gschwandtkopf Seefeld"},
+ {w:"ski", p:"Seefeld", g:"Lunsj i bakken", n:"Skialm", t:"Enkel og god skihytte.", q:"Skialm Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Middag", n:"Strandperle", t:"Ved Wildsee.", q:"Strandperle Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Middag", n:"Triendlsäge Waldgasthaus", t:"Koselig i skogen. Bestill bord.", q:"Triendlsäge Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Middag", n:"Tiroler Weinstube", t:"Tyrolsk mat og vin i sentrum.", q:"Tiroler Weinstube Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Middag", n:"Hotel Seelos", t:"Litt finere. Bestill bord.", q:"Hotel Seelos Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Afterski og kveld", n:"Sportalm Schirmbar", t:"Ved dalstasjonen til Rosshütte.", q:"Sportalm Seefeld"},
+ {w:"begge", p:"Seefeld", g:"Afterski og kveld", n:"Schneebar", t:"Afterski i sentrum.", q:"Schneebar Seefeld"},
+ {w:"begge", p:"Dagstur", g:"Fra Seefeld", n:"Innsbruck", t:"25–30 minutter med bil. Det gylne tak, gamlebyen og handlegata Maria-Theresien-Straße.", q:"Goldenes Dachl Innsbruck"},
+ {w:"begge", p:"Dagstur", g:"Fra Seefeld", n:"Nordkette-banen", t:"Fra Innsbruck sentrum til over 2 000 moh. Utsikt over hele Inndalen. Bakkene er bratte.", q:"Nordkettenbahnen Innsbruck"},
+ {w:"ski", p:"Dagstur", g:"Fra Seefeld", n:"Axamer Lizum", t:"Snillere skibakker, ca. 40 km fra Seefeld.", q:"Axamer Lizum"},
+ {w:"begge", p:"Dagstur", g:"På hjemveien", n:"Garmisch-Partenkirchen", t:"Lunsj i den bayerske byen hvis dere drar tidlig fra Seefeld 20. februar.", q:"Garmisch-Partenkirchen Zentrum"},
+ {w:"uten", p:"Kitzbühel", g:"Uten ski", n:"Museum Kitzbühel", t:"Byens museum i gamlebyen, med skihistorie og maleriene til Alfons Walde. Sjekk åpningstider.", q:"Museum Kitzbühel"},
+ {w:"uten", p:"Kitzbühel", g:"Uten ski", n:"Gondolen opp på Kitzbüheler Horn", t:"Fotgjengerbillett opp. Vinterstier og utsikt mot Wilder Kaiser.", q:"Hornbahn Kitzbühel"},
+ {w:"begge", p:"Kitzbühel", g:"Afterski og kveld", n:"Aking i Kirchberg", t:"Akebakken på Gaisberg i nabobyen Kirchberg, ca. 10 minutter med bil. Sjekk om den er åpen og belyst den kvelden.", q:"Rodelbahn Gaisberg Kirchberg"},
+ {w:"begge", p:"Seefeld", g:"Afterski og kveld", n:"Casino Seefeld", t:"Kasino midt i sentrum. Ta med legitimasjon.", q:"Casino Seefeld"}
 ];
 
 
@@ -423,9 +442,23 @@ const dayCard = (x, id) => `<div class="card day${x.d === today ? " today" : ""}
 $("days").innerHTML = DAYS.map((x, n) => dayCard(x, "d" + n)).join("");
 const PLACES = ["Kitzbühel", "Seefeld", "Dagstur"];
 const here = today >= "2027-02-16" && today <= "2027-02-20" ? "Seefeld" : "Kitzbühel";
+let who = "alle", place = null;
+const WHO = [["alle","Alle"],["ski","Vi på ski"],["uten","Vi uten ski"]];
+$("whochips").innerHTML = WHO.map(([k, l]) => `<button type="button" class="chip" aria-pressed="${k === "alle"}" data-w="${k}">${l}</button>`).join("");
+$("whochips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $("whochips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  who = b.dataset.w; renderIdeas(place);
+});
 function renderIdeas(p) {
-  const groups = [...new Set(IDEAS.filter(x => x.p === p).map(x => x.g))];
-  $("idealist").innerHTML = groups.map(g => `<div class="card"><h3>${esc(g)}</h3><ul class="ideas">${IDEAS.filter(x => x.p === p && x.g === g).map(x => `<li id="i${IDEAS.indexOf(x)}"><b>${esc(x.n)}</b>. ${esc(x.t)} <a href="${maps(x.q)}" rel="noopener">Kart</a></li>`).join("")}</ul></div>`).join("");
+  place = p;
+  const ok = x => x.p === p && (who === "alle" || x.w === who || x.w === "begge") && !(x.w === "begge" && /Lunsj/.test(x.g));
+  const meet = IDEAS.filter(x => x.p === p && x.w === "begge" && /Lunsj/.test(x.g));
+  $("meet").innerHTML = meet.length ? `<div class="card" style="border:3px solid var(--pine)"><h3>Her kan alle møtes til lunsj</h3><ul class="ideas">${meet.map(x => `<li><b>${esc(x.n)}</b>. ${esc(x.t)} <a href="${maps(x.q)}" rel="noopener">Kart</a></li>`).join("")}</ul></div>` : "";
+  const T = TIPS[p], tl = (h, a) => `<h3>${h}</h3><ol class="ideas">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ol>`;
+  $("tips").innerHTML = `<div class="card" style="border:3px solid var(--red)">${who !== "uten" ? tl("Vårt beste tips for dere på ski", T.ski) : ""}${who !== "ski" ? tl("Vårt beste tips for dere uten ski", T.uten) : ""}${who === "alle" ? tl("Gjør sammen", TOGETHER) : ""}</div>`;
+  const groups = [...new Set(IDEAS.filter(ok).map(x => x.g))];
+  $("idealist").innerHTML = groups.map(g => `<div class="card"><h3>${esc(g)}</h3><ul class="ideas">${IDEAS.filter(x => ok(x) && x.g === g).map(x => `<li id="i${IDEAS.indexOf(x)}"><b>${esc(x.n)}</b>. ${esc(x.t)} <a href="${maps(x.q)}" rel="noopener">Kart</a></li>`).join("")}</ul></div>`).join("");
 }
 $("ideachips").innerHTML = PLACES.map(c => `<button type="button" class="chip" aria-pressed="${c === here}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 $("ideachips").addEventListener("click", e => {
