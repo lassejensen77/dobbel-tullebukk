@@ -150,6 +150,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 
 <section id="idag" data-tab>
 <div class="card gem" id="gem1"><h3>Spør reiseguiden</h3><p>Åpne Gemini og begynn spørsmålet med <b>@dobbel-tullebukk</b>, for eksempel «@dobbel-tullebukk hvor kan vi spise pizza nær oss?». Kommer det opp en liste når du skriver @, velger du dobbel-tullebukk der. Da svarer Gemini ut fra reiseplanen vår. Virker ikke @, prøv / i stedet.</p><div class="btns"><a class="btn red" id="gemlink" href="#" rel="noopener">Åpne Gemini</a><button class="btn" type="button" id="gemcopy">Kopier @dobbel-tullebukk</button></div><p class="note" id="gemok"></p></div>
+<div class="btns" style="margin:0 0 6px"><a class="btn red" href="#ski" data-t="ski">Skikart</a></div>
 <h2 id="ideah">Hva har vi lyst til?</h2>
 <p class="hint" style="margin:-4px 2px 10px">Forslag, ikke en plan. Velg det dere har lyst til den dagen.</p>
 <div class="chips" id="ideachips"></div>
@@ -160,6 +161,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 </section>
 
 <section id="ski" data-tab>
+<div class="card" id="skikart"><h3>Skikart</h3><p class="note">Ta skjermbilde av skikartet før dere drar opp, så har dere det uten dekning.</p><div class="btns" id="mapbtns"></div></div>
 <h2>Hvor bør vi stå?</h2>
 <div class="chips" id="skichips"></div>
 <div id="skilist"></div>
@@ -307,7 +309,8 @@ const PASS = [
 const MAPS = [
  {n:"Skikart KitzSki", u:"https://www.skiresort.info/ski-resort/kitzbuehelkirchberg-kitzski/trail-map"},
  {n:"Skikart Kitzbüheler Horn", u:"https://www.skiresort.info/ski-resort/kitzbueheler-horn/trail-map"},
- {n:"Skikart Rosshütte", u:"https://skiresort.info/ski-resort/rosshuette-seefeld/trail-map"},
+ {n:"Skikart Rosshütte", u:"https://www.skiresort.info/ski-resort/rosshuette-seefeld/trail-map/"},
+ {n:"Skikart Gschwandtkopf", u:"https://www.skiresort.info/ski-resort/gschwandtkopf-seefeld/trail-map/"},
  {n:"Åpne heiser Seefeld", u:"https://www.seefeld.com/en/rosshuette-ski-resort-status.html"},
  {n:"Snø og forhold Kitzbühel", u:"https://www.bergfex.at/kitzbuehel-kirchberg/"},
  {n:"Snø og forhold Seefeld", u:"https://www.bergfex.at/seefeld-rosshuette/"}
@@ -456,13 +459,13 @@ const lineKitz = `<div class="card"><h3>Slik henger KitzSki sammen</h3><p class=
 const lineSee = `<div class="card"><h3>Slik henger Seefeld sammen</h3><p class="note">Skjematisk, ikke et kart.</p>
 <div class="line blue"><div class="stop"><b>Seefeld sentrum</b><span>Standseilbanen</span></div><div class="stop"><b>Rosshütte</b><span>Panoramarestaurant</span></div><div class="stop"><b>Seefelder Joch og Härmelekopf</b><span>Opp til 2 064 moh.</span></div></div>
 <p><span class="lbl">Eget område:</span> Gschwandtkopf, rett ved sentrum. Gratis skibuss mellom.</p></div>`;
+$("mapbtns").innerHTML = MAPS.map(m => `<a class="btn" href="${m.u}" rel="noopener">${esc(m.n)}</a>`).join("");
 function renderSki(f) {
   const list = SKI.filter(s => f === "Alle" || s.a === f);
   let h = "";
   if (f === "Alle" || f === "Kitzbühel") h += lineKitz;
   if (f === "Alle" || f === "Seefeld") h += lineSee;
   h += list.map((s, n) => `<div class="card" id="s${SKI.indexOf(s)}"><span class="tag">${esc(s.a)}</span><span class="tag" style="color:var(--red)">${esc(s.lvl)}</span><h3>${esc(s.n)}</h3><p>${esc(s.txt)}</p><div class="btns"><a class="btn" href="${maps(s.q)}" rel="noopener">Vis i kart</a></div></div>`).join("");
-  h += `<div class="card"><h3>Skikart og forhold</h3><p class="note">Ta skjermbilde av skikartet før dere drar opp, så har dere det uten dekning.</p><div class="btns">${MAPS.map(m => `<a class="btn" href="${m.u}" rel="noopener">${esc(m.n)}</a>`).join("")}</div></div>`;
   h += PASS.map((p, n) => `<div class="card" id="p${n}"><h3>${esc(p.n)}</h3><p>${esc(p.txt)}</p><div class="btns"><a class="btn" href="${p.u}" rel="noopener">${esc(p.l)}</a></div></div>`).join("");
   $("skilist").innerHTML = h;
 }
@@ -534,6 +537,7 @@ const IDX = [
  ...DAYS.map((x, n) => ({tab:"idag", id:"d" + n, t:x.w + ": " + x.t, s:x.p, x:x.i.join(" ")})),
  ...IDEAS.map((x, n) => ({tab:"idag", id:"i" + n, idea:x.p, t:x.n, s:"Forslag · " + x.p, x:x.g + " " + x.t})),
  ...SKI.map((x, n) => ({tab:"ski", id:"s" + n, t:x.n, s:"Ski · " + x.a, x:x.txt + " " + x.lvl + " snowboard løype heis"})),
+ {tab:"ski", id:"skikart", t:"Skikart", s:"Ski", x:"skikart løypekart pistekart kart heiser løyper Kitzbühel Seefeld Rosshütte Gschwandtkopf Horn KitzSki"},
  ...PASS.map((x, n) => ({tab:"ski", id:"p" + n, t:x.n, s:"Ski", x:x.txt + " heiskort skipass"})),
  ...FOOD.map((x, n) => ({tab:"mat", id:"f" + n, t:x.n, s:x.a + " · " + x.k, x:x.txt + (x.k === "Afterski og bar" ? " bar øl drikke fest" : " mat restaurant spise middag lunsj")})),
  ...BO.map((x, n) => ({tab:"bo", id:"b" + n, t:x.n, s:"Bosted", x:x.adr + " " + x.rows.map(r => r.join(" ")).join(" ") + " innsjekk utsjekk adresse leilighet"})),
