@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobbel tullebukk</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tullebukk">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B7%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfdff,#0b1626);--card:light-dark(#ffffff,#13243a);--ink:light-dark(#10243a,#eef5fb);--soft:light-dark(#4a5f75,#a9bdd1);
+--line:light-dark(#d9e6f0,#25405e);--red:light-dark(#d7192b,#ff5a5f);--pine:light-dark(#1f6b4f,#5fc79a);--ice:light-dark(#e6f3fb,#173250);
+--sky1:light-dark(#8fd0ff,#08121f);--sky2:light-dark(#e9f7ff,#1b3557)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+a{color:var(--red);font-weight:800}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,6vw,40px);margin:8px 0 14px}
+h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 10px}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 78%);overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.htxt{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(14px,4vw,40px)}
+.htxt h1{font-size:clamp(40px,11vw,76px);color:light-dark(#10243a,#ffffff);letter-spacing:-.5px}
+.htxt p{font-weight:800;color:light-dark(#10243a,#dcebf8);font-size:clamp(15px,3.6vw,20px);margin:4px 0 0}
+.count{display:inline-block;margin-top:10px;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+.sbox{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.sbox input{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.sbox input:focus{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
+.hint{font-size:13px;color:var(--soft);margin:6px 2px 0}
+#res{margin:10px 0 0}
+.hit{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer;min-height:44px}
+.hit b{display:block}.hit small{color:var(--soft);font-size:13px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--pine);margin-right:6px}
+section{display:none;padding:18px 0 30px}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.card.today{border:3px solid var(--red)}
+.day small{color:var(--soft);font-weight:800}
+ul{margin:6px 0 0;padding-left:20px}li{margin:0 0 6px}
+.lbl{font-weight:800;color:var(--pine)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--ice);color:var(--ink);text-decoration:none;font-weight:800;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}
+.btn:focus-visible,.hit:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.line{position:relative;margin:12px 0 4px;padding-left:28px}
+.line:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--red)}
+.stop{position:relative;padding:4px 0 10px}
+.stop:before{content:"";position:absolute;left:-25px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--card);border:4px solid var(--red)}
+.stop b{display:block}.stop span{color:var(--soft);font-size:15px}
+.line.blue:before{background:#2a7de1}.line.blue .stop:before{border-color:#2a7de1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.place h3{margin:0}.place p{margin:4px 0 0;font-size:15px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.ph .de{font-weight:800;font-size:18px}.ph .ut{color:var(--soft);font-size:14px}.ph .no{grid-column:1}
+.say{grid-row:1/4;grid-column:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+.say svg{width:22px;height:22px}
+.flash{border:3px solid #ffc400!important}
+.big{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;line-height:1.1}
+.quiz{text-align:center;cursor:pointer;min-height:160px;display:grid;place-items:center;background:var(--ice);border:0;width:100%;color:var(--ink);font:inherit}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.num div{background:var(--ice);border-radius:14px;padding:12px}
+.num b{display:block;font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1;color:var(--red)}
+.note{font-size:14px;color:var(--soft)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:grid;place-items:center;min-height:60px;text-decoration:none;color:var(--soft);font-size:13px;font-weight:800;padding:6px 2px}
+nav a svg{width:22px;height:22px;margin-bottom:2px}
+nav a[aria-current=page]{color:var(--red)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.gem{display:none}
+@media(prefers-reduced-motion:no-preference){.flake{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(340px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcefff"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#a9cde9"/></linearGradient>
+</defs>
+<g fill="#ffffff" opacity=".9">
+<circle class="flake" cx="40" cy="20" r="2" style="animation-duration:9s"/><circle class="flake" cx="120" cy="0" r="1.6" style="animation-duration:12s"/>
+<circle class="flake" cx="210" cy="10" r="2.2" style="animation-duration:10s"/><circle class="flake" cx="300" cy="-10" r="1.8" style="animation-duration:13s"/>
+<circle class="flake" cx="360" cy="15" r="2" style="animation-duration:11s"/><circle class="flake" cx="80" cy="-30" r="1.5" style="animation-duration:14s"/>
+<circle class="flake" cx="260" cy="-25" r="1.6" style="animation-duration:9.5s"/>
+</g>
+<path d="M-10 230 L60 150 L95 175 L150 105 L205 170 L240 140 L300 190 L350 130 L410 185 L410 300 L-10 300Z" fill="url(#g2)"/>
+<path d="M150 105 L132 126 L146 122 L150 134 L160 120 L170 126Z M350 130 L336 147 L348 144 L352 154 L360 142 L368 146Z" fill="#ffffff"/>
+<path d="M-10 250 L70 185 L120 215 L190 150 L250 205 L320 165 L410 225 L410 300 L-10 300Z" fill="url(#g1)"/>
+<path d="M190 150 L250 205 L215 210 L200 180Z M70 185 L120 215 L95 218Z M320 165 L410 225 L370 230 L340 200Z" fill="#c9e2f5" opacity=".8"/>
+<g fill="#1f6b4f">
+<path d="M28 262 l10-28 l10 28z M24 274 l14-30 l14 30z"/><rect x="36" y="274" width="4" height="6" fill="#6b4a2b"/>
+<path d="M352 252 l9-24 l9 24z M348 263 l13-27 l13 27z"/><rect x="359" y="263" width="4" height="6" fill="#6b4a2b"/>
+<path d="M376 266 l7-20 l7 20z M373 275 l10-22 l10 22z"/>
+</g>
+<path d="M-10 300 Q120 240 220 262 T410 250 L410 300Z" fill="#ffffff"/>
+<path d="M150 250 q40 -18 90 -6" stroke="#a9cde9" stroke-width="2" fill="none" stroke-dasharray="4 5"/>
+<g transform="translate(236 228) rotate(-12)">
+<path d="M-26 20 L30 14" stroke="#10243a" stroke-width="3" stroke-linecap="round"/>
+<path d="M-4 16 L2 2 L8 16" stroke="#10243a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-2 2 L4 -16 L12 -6" stroke="#d7192b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 -10 L-12 -2 M12 -6 L22 4" stroke="#d7192b" stroke-width="4" stroke-linecap="round"/>
+<path d="M-12 -2 L-20 18 M22 4 L28 18" stroke="#6b7d8f" stroke-width="2"/>
+<circle cx="6" cy="-23" r="6" fill="#10243a"/><path d="M1 -26 h11" stroke="#ffc400" stroke-width="3"/>
+</g>
+<g fill="#ffffff"><circle cx="268" cy="244" r="5"/><circle cx="276" cy="238" r="3.5"/><circle cx="282" cy="246" r="3"/></g>
+<g transform="translate(110 246) rotate(8)">
+<rect x="-22" y="10" width="44" height="7" rx="3.5" fill="#1f6b4f"/>
+<path d="M-6 10 L-2 -4 L6 10" stroke="#10243a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-2 -4 L0 -20" stroke="#2a7de1" stroke-width="8" stroke-linecap="round"/>
+<path d="M0 -16 L-16 -10 M0 -16 L14 -22" stroke="#2a7de1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="1" cy="-27" r="6" fill="#10243a"/><path d="M-4 -31 h10" stroke="#d7192b" stroke-width="3"/>
+</g>
+<g transform="translate(330 140)"><path d="M0 0 V-26" stroke="#10243a" stroke-width="2"/><path d="M0 -26 h16 v5 h-16z" fill="#d7192b"/><path d="M0 -21 h16 v5 h-16z" fill="#fff"/><path d="M0 -16 h16 v5 h-16z" fill="#d7192b"/></g>
+</svg>
+<div class="htxt">
+<h1>Dobbel tullebukk</h1>
+<p>Kitzbühel og Seefeld · 11.–20. februar 2027</p>
+<span class="count" id="count"></span>
+</div>
+</header>
+
+<div class="wrap">
+<div class="sbox">
+<label for="q" class="hint" style="display:block;margin:0 2px 6px">Søk i alt: mat, bar, heis, apotek, ord … Mikrofonen på tastaturet virker også.</label>
+<input id="q" type="search" placeholder="Søk, eller snakk inn" autocomplete="off">
+<div id="res"></div>
+</div>
+
+<section id="idag" data-tab>
+<div class="card gem" id="gem1"><h3>Spør reiseguiden</h3><p>Åpne Gemini og begynn spørsmålet med <b>@dobbel-tullebukk</b>, for eksempel «@dobbel-tullebukk hvor kan vi spise pizza nær oss?». Kommer det opp en liste når du skriver @, velger du dobbel-tullebukk der. Da svarer Gemini ut fra reiseplanen vår. Virker ikke @, prøv / i stedet.</p><div class="btns"><a class="btn red" id="gemlink" href="#" rel="noopener">Åpne Gemini</a><button class="btn" type="button" id="gemcopy">Kopier @dobbel-tullebukk</button></div><p class="note" id="gemok"></p></div>
+<div id="today"></div>
+<div class="card" id="for"><h3>Før vi drar</h3><ul id="forlist"></ul></div>
+<h2>Hele turen</h2>
+<div id="days"></div>
+</section>
+
+<section id="ski" data-tab>
+<h2>Hvor bør vi stå?</h2>
+<div class="chips" id="skichips"></div>
+<div id="skilist"></div>
+</section>
+
+<section id="mat" data-tab>
+<h2>Mat og drikke</h2>
+<div class="card"><h3>Nær oss akkurat nå</h3><p class="note">Åpner Google Maps og viser det som ligger nærmest telefonen.</p><div class="btns" id="near"></div></div>
+<div class="chips" id="matchips"></div>
+<div id="matlist"></div>
+<p class="note">Lista er hentet fra reiseplanen og fra Kitzbühel og Seefeld sine egne turistsider, Falstaff og anmeldelser. Sjekk åpningstider før dere går, særlig på hyttene.</p>
+</section>
+
+<section id="bo" data-tab>
+<h2>Reise og bosted</h2>
+<div class="card" id="fly"><h3>Fly</h3>
+<div class="line blue">
+<div class="stop"><b>Utreise torsdag 11. februar</b><span>SK 1461 Oslo kl. 05.55 → København kl. 07.15. Bytte i København (terminal 3, 40 minutter). SK 661 København kl. 07.55 → München kl. 09.30.</span></div>
+<div class="stop"><b>Hjemreise lørdag 20. februar</b><span>SK 4760 München kl. 17.05 (terminal 1) → Oslo kl. 19.25. Direktefly.</span></div>
+</div>
+<p class="note">Alle fire på samme SAS-bestilling, med 7 innsjekkede kolli. Sjekk inn i SAS-appen dagen før. Bagasjen går trolig rett til München; spør ved innsjekk i Oslo. Fra München lufthavn til leiebilene følger dere skiltene «Mietwagen».</p>
+</div>
+<div class="card" id="bil"><h3>Leiebil</h3>
+<p><span class="lbl">Status:</span> Ikke bestilt ennå. Hentes og leveres på München lufthavn.</p>
+<p><span class="lbl">Når dere bestiller:</span> Plass til fire voksne med 7 kolli og ski, altså stasjonsvogn eller stor SUV, gjerne firehjulstrekk. Henting 11.02 kl. 09.30, levering 20.02 senest ca. kl. 15. Vinterdekk er påbudt i Østerrike om vinteren. Si fra at bilen skal kjøres til Østerrike, og spør om vignett og kjettinger følger med.</p>
+</div>
+<div id="bolist"></div>
+<div class="card"><h3>Kjøring</h3>
+<div class="line blue">
+<div class="stop"><b>München lufthavn → Kitzbühel</b><span>ca. 2 timer, 160 km</span></div>
+<div class="stop"><b>Kitzbühel → Seefeld</b><span>ca. 1 time 30 min, 110 km</span></div>
+<div class="stop"><b>Seefeld → München lufthavn</b><span>ca. 2 timer, 145 km via Garmisch-Partenkirchen</span></div>
+</div>
+<p><span class="lbl">Vignett:</span> Påkrevd på motorveiene i Østerrike. Kjøp den digitalt på forhånd hos ASFINAG, eller på en bensinstasjon før grensen. 10-dagers holder for hele turen.</p>
+<p><span class="lbl">Leiebilen:</span> Sjekk at den har vinterdekk, og be om kjettinger hvis det meldes mye snø.</p>
+<div class="btns"><a class="btn" href="https://shop.asfinag.at/" rel="noopener">Kjøp vignett</a></div>
+</div>
+</section>
+
+<section id="sprak" data-tab>
+<h2>Snakk som en tiroler</h2>
+<div class="card"><h3>Dagens ord</h3><div id="dagens"></div></div>
+<div class="card"><h3>Øv litt</h3><p class="note">Trykk på kortet for å se svaret, trykk igjen for et nytt ord.</p><button class="quiz" id="quiz" type="button"></button></div>
+<div class="card"><h3>Les menyen</h3><p>Google Oversetter med kamera oversetter menyen rett på skjermen. Velg tysk til norsk.</p><div class="btns"><a class="btn red" href="https://translate.google.com/?sl=de&tl=no&op=images" rel="noopener">Åpne Oversetter</a></div></div>
+<div class="chips" id="sprchips"></div>
+<div id="phrases"></div>
+</section>
+
+<section id="info" data-tab>
+<h2>Praktisk</h2>
+<div class="card" id="nod"><h3>Nødnummer i Østerrike</h3>
+<div class="num"><div><b>112</b>Felles nødnummer</div><div><b>144</b>Ambulanse</div><div><b>140</b>Fjellredning</div><div><b>133</b>Politi</div><div><b>122</b>Brann</div></div>
+<p class="note" style="margin-top:10px">Ring fra telefonen som vanlig. Si hvor dere er: navn på løypa eller heisen, og nummeret på løypa.</p>
+</div>
+<div id="infolist"></div>
+</section>
+</div>
+
+<nav aria-label="Hovedmeny">
+<a href="#idag" data-t="idag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>I dag</a>
+<a href="#ski" data-t="ski"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20l20-8M13 6l3 3-4 4-3-1"/><circle cx="15" cy="4" r="2"/></svg>Ski</a>
+<a href="#mat" data-t="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v8a2 2 0 002 2v8M10 3v8M18 3c-2 0-3 3-3 7h3v11"/></svg>Mat</a>
+<a href="#bo" data-t="bo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg>Reise</a>
+<a href="#sprak" data-t="sprak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v10H9l-5 4z"/></svg>Språk</a>
+<a href="#info" data-t="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Info</a>
+</nav>
+
+<script>
+{
+const GEMINI_URL = "https://gemini.google.com/app";
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+
+const DAYS = [
+ {d:"2027-02-11", w:"Torsdag 11. februar", p:"Kitzbühel", t:"Reisedag",
+  i:["Fly SK 1461 fra Oslo kl. 05.55, bytte i København, SK 661 lander i München kl. 09.30.","Hent leiebilen på München lufthavn. Husk vignett før grensen.","Kjør til Kitzbühel, ca. 2 timer.","Innsjekk etter kl. 15 i Löw Chalet Suite, Hinterstadt 17.","Middag: Huberbräu Stüberl i sentrum. De tar ikke bordbestilling, så kom tidlig."]},
+ {d:"2027-02-12", w:"Fredag 12. februar", p:"Kitzbühel", t:"Hahnenkamm",
+  i:["Ski: Hahnenkammbahn fra byen og rolige blå runder rundt Hahnenkamm og Ehrenbachhöhe for å finne beina.","Uten ski: byvandring i den bilfrie gamlebyen, så gondolen opp til Hahnenkamm med fotgjengerbillett.","Lunsj sammen: Hochkitzbühel ved toppstasjonen, 1 662 moh.","Kveld: Hochkitzbühel holder åpent til kl. 23 på fredager."]},
+ {d:"2027-02-13", w:"Lørdag 13. februar", p:"Kitzbühel", t:"Kitzbüheler Horn",
+  i:["Ski: Kitzbüheler Horn. Solrikt, brede bakker og færre folk enn Hahnenkamm. Godt for snowboard.","Uten ski: vintertur rundt den frosne Schwarzsee med utsikt mot Wilder Kaiser.","Afterski: The Londoner eller KitznBar i sentrum."]},
+ {d:"2027-02-14", w:"Søndag 14. februar", p:"Kitzbühel", t:"Valentinsdag og safari",
+  i:["Ski: KitzSki-safari. 3S-banen fra Pengelstein over til Jochberg og videre til Resterhöhe. Start tidlig, det er langt hjem.","Lunsj for de som står: Berggasthof Resterhöhe, den eldste skihytta i området.","Uten ski: Aquarena med basseng og badstue midt i byen.","Kveld: valentinsmiddag. Bestill bord i god tid, for eksempel Eggerwirt."]},
+ {d:"2027-02-15", w:"Mandag 15. februar", p:"Kitzbühel", t:"Streif",
+  i:["Ski: se starthuset på Streif, og ta familieløypa rundt de bratteste partiene.","Lunsj sammen: Sonnbühel på Hahnenkamm, stor solterrasse. Bestill plass.","Siste kveld i Kitzbühel: pakk bilen i kveld, utsjekk er kl. 10."]},
+ {d:"2027-02-16", w:"Tirsdag 16. februar", p:"Seefeld", t:"Flytting til Seefeld",
+  i:["Utsjekk i Kitzbühel innen kl. 10.","Kjør til Seefeld, ca. 1 time 30 min.","Innsjekk kl. 14–20 i Apart Simon, Bahnhofstraße 163a.","Ettermiddag: Seekirchl, det lille kapellet som er Seefelds kjennemerke.","Middag: Strandperle ved Wildsee."]},
+ {d:"2027-02-17", w:"Onsdag 17. februar", p:"Seefeld", t:"Rosshütte",
+  i:["Ski: Rosshütte og Härmelekopf, det største anlegget, opp til 2 064 moh.","Uten ski: vintervandring til Wildmoosalm med varm sjokolade og Kaiserschmarrn.","Lunsj sammen: Panoramarestaurant Rosshütte. Den nås med standseilbanen, også uten ski.","Afterski: Sportalm Schirmbar ved dalstasjonen."]},
+ {d:"2027-02-18", w:"Torsdag 18. februar", p:"Innsbruck", t:"Dagstur til Innsbruck",
+  i:["Kjør til Innsbruck, ca. 25–30 minutter.","Det gylne tak og gamlebyen, shopping i Maria-Theresien-Straße.","Nordkette-banen fra sentrum til over 2 000 moh. Utsikt over hele Inndalen.","Vil noen stå på ski: Nordkette er bratt. Axamer Lizum er snillere og ligger ca. 40 km unna."]},
+ {d:"2027-02-19", w:"Fredag 19. februar", p:"Seefeld", t:"Rolig dag",
+  i:["Ski: Gschwandtkopf, rolige blå bakker rett ved sentrum. Eller en prøvetime i langrenn, Seefeld har over 240 km løyper.","Uten ski: hestekjøring med slede og Olympiabad med badstue.","Lunsj: Sonnenalm på Gschwandtkopf.","Siste middag: Triendlsäge Waldgasthaus. Bestill bord."]},
+ {d:"2027-02-20", w:"Lørdag 20. februar", p:"Hjemreise", t:"Hjem",
+  i:["Utsjekk i Seefeld kl. 10–12.","Kjør fra Seefeld senest ca. kl. 12.30, ca. 2 timer via Garmisch-Partenkirchen.","Lunsj på veien i Garmisch-Partenkirchen hvis dere drar tidlig.","Vær på lufthavnen ca. kl. 15 og lever leiebilen.","Fly SK 4760 fra München kl. 17.05 (terminal 1), lander i Oslo kl. 19.25."]}
+];
+
+const SKI = [
+ {a:"Kitzbühel", n:"Oppvarming på Hahnenkamm", lvl:"Blå", txt:"Hahnenkammbahn rett fra byen. Hold dere til de blå bakkene rundt Hahnenkamm og Ehrenbachhöhe første dagen. Toppstasjonen har Hochkitzbühel for lunsj, og dit kommer de uten ski også.", q:"Hahnenkammbahn Kitzbühel"},
+ {a:"Kitzbühel", n:"Safari til Resterhöhe", lvl:"Blå og rød", txt:"Den lange turen: Hahnenkamm → Pengelstein → 3S-banen → Jochberg → Resterhöhe. Nedfarten Resterhöhe–Breitmoos er en av de mest populære. Sett av hele dagen og sjekk siste heis tilbake.", q:"Resterhöhe Pass Thurn"},
+ {a:"Kitzbühel", n:"Kitzbüheler Horn", lvl:"Blå og rød", txt:"Eget område med egen heis fra byen, ikke koblet til Hahnenkamm. Solrikt, brede og åpne bakker, og bra for snowboard. Ofte roligere enn Hahnenkamm.", q:"Hornbahn Kitzbühel"},
+ {a:"Kitzbühel", n:"Streif", lvl:"Svart, eller rundt", txt:"Den berømte utforløypa. Se starthuset og Mausefalle, og ta familieløypa som går rundt de bratteste partiene.", q:"Streif Starthaus Kitzbühel"},
+ {a:"Kitzbühel", n:"Snowpark", lvl:"Park", txt:"KitzSki har en snowpark. Hvor den ligger og hva den har denne sesongen, står på kitzski.at.", q:"Snowpark KitzSki"},
+ {a:"Seefeld", n:"Rosshütte og Härmelekopf", lvl:"Blå og rød", txt:"Det største anlegget i Seefeld, rundt 20 km løyper, opp til 2 064 moh. Standseilbanen går fra byen, så de uten ski kan ta den opp til panoramarestauranten.", q:"Rosshütte Seefeld Talstation"},
+ {a:"Seefeld", n:"Gschwandtkopf", lvl:"Blå", txt:"Bare blå bakker, rett ved sentrum. En rolig dag, eller for den som vil prøve. Sonnenalm for lunsj. Gratis skibuss mellom Rosshütte og Gschwandtkopf.", q:"Gschwandtkopf Seefeld"},
+ {a:"Seefeld", n:"Langrenn", lvl:"Alle", txt:"Over 240 km preparerte løyper rundt Seefeld. Lei utstyr og ta en prøvetime, det passer alle fire.", q:"Langlauf Verleih Seefeld"},
+ {a:"Dagstur", n:"Innsbruck-områdene", lvl:"Alle", txt:"SKI plus CITY Pass gjelder Nordkette, Axamer Lizum, Stubaier Gletscher, Kühtai og flere. Minst 2 dager på rad: 162 € for 2 dager i 2026/27. Axamer Lizum ligger ca. 40 km fra Seefeld, Stubaier Gletscher ca. 65 km.", q:"Axamer Lizum"},
+ {a:"Dagstur", n:"Zugspitze", lvl:"Rød", txt:"Tysklands høyeste fjell, med skiområde på toppen. Tiroler Zugspitzbahn går fra Ehrwald på østerriksk side.", q:"Tiroler Zugspitzbahn Ehrwald"}
+];
+
+const PASS = [
+ {n:"Heiskort Kitzbühel", txt:"KitzSki har fleksible kort, for eksempel 3 av 5 dager eller 5 av 7 dager. 3 av 5 dager koster rundt 223 € for voksne i høysesong. Billigere og uten kø når det kjøpes på nett.", u:"https://www.kitzski.at", l:"kitzski.at"},
+ {n:"Heiskort Seefeld", txt:"Seefeld har flerdagerskort, blant annet 4 av 6 dager. Dagskort på Gschwandtkopf er 58,50 € for voksne i 2026/27.", u:"https://www.seefeld.com/en/skipass-prices.html", l:"Priser"}
+];
+
+const MAPS = [
+ {n:"Skikart KitzSki", u:"https://www.skiresort.info/ski-resort/kitzbuehelkirchberg-kitzski/trail-map"},
+ {n:"Skikart Kitzbüheler Horn", u:"https://www.skiresort.info/ski-resort/kitzbueheler-horn/trail-map"},
+ {n:"Skikart Rosshütte", u:"https://skiresort.info/ski-resort/rosshuette-seefeld/trail-map"},
+ {n:"Åpne heiser Seefeld", u:"https://www.seefeld.com/en/rosshuette-ski-resort-status.html"},
+ {n:"Snø og forhold Kitzbühel", u:"https://www.bergfex.at/kitzbuehel-kirchberg/"},
+ {n:"Snø og forhold Seefeld", u:"https://www.bergfex.at/seefeld-rosshuette/"}
+];
+
+const FOOD = [
+ {a:"Kitzbühel", k:"Sentrum", n:"Huberbräu Stüberl", txt:"Ekte tyrolsk mat uten dikkedarer: Tiroler Gröstl, knödel, spätzle og lokalt øl. Tar ikke bordbestilling."},
+ {a:"Kitzbühel", k:"Sentrum", n:"Eggerwirt", txt:"Gjestgiveri midt i byen, drevet siden 1658. Tradisjonell tyrolsk mat. Fint for valentinsmiddagen."},
+ {a:"Kitzbühel", k:"Sentrum", n:"Wirtshaus Zum Spitaltor", txt:"Tradisjonsrik mat og god stemning i sentrum. Fra reiseplanen."},
+ {a:"Kitzbühel", k:"I bakken", n:"Hochkitzbühel", txt:"Ved toppstasjonen til Hahnenkammbahn, 1 662 moh. Møtested for alle fire. Åpent til kl. 23 på fredager."},
+ {a:"Kitzbühel", k:"I bakken", n:"Berggasthof Sonnbühel", txt:"På Hahnenkamm, 1 650 moh. Stor solterrasse med utsikt og levende musikk. Bestill plass."},
+ {a:"Kitzbühel", k:"I bakken", n:"Berggasthof Resterhöhe", txt:"Den eldste skihytta i området, i enden av safarien."},
+ {a:"Kitzbühel", k:"I bakken", n:"Hocheckhütte", txt:"Sjarmerende hytte med tradisjonell tyrolsk mat."},
+ {a:"Kitzbühel", k:"I bakken", n:"Gipfelhaus Kitzbüheler Horn", txt:"På toppen av Kitzbüheler Horn med panoramautsikt. Fra reiseplanen."},
+ {a:"Kitzbühel", k:"Afterski og bar", n:"The Londoner", txt:"Den kjente britiske puben i Franz-Reisch-Straße 4. Fest i flere tiår."},
+ {a:"Kitzbühel", k:"Afterski og bar", n:"KitznBar", txt:"Rett nedi gata fra The Londoner."},
+ {a:"Kitzbühel", k:"Afterski og bar", n:"Pavillon Kitzbühel", txt:"Rett overfor dalstasjonen til Hahnenkammbahn, fem minutter fra sentrum."},
+ {a:"Kitzbühel", k:"Afterski og bar", n:"Club Take Five", txt:"Byens nattklubb, i Hinterstadt 22, noen dører fra der vi bor."},
+ {a:"Seefeld", k:"Sentrum", n:"Strandperle Seefeld", txt:"Restaurant og bar ved Wildsee. Fint for en romantisk middag."},
+ {a:"Seefeld", k:"Sentrum", n:"Triendlsäge Waldgasthaus", txt:"Skogsgjestgiveri med svært gode omtaler. Bestill bord."},
+ {a:"Seefeld", k:"Sentrum", n:"Tiroler Weinstube Seefeld", txt:"Lun tyrolsk vinstue."},
+ {a:"Seefeld", k:"Sentrum", n:"Hotel Seelos Seefeld", txt:"Tradisjonell restaurant som ofte er full. Bestill på forhånd."},
+ {a:"Seefeld", k:"Sentrum", n:"ZOMM Seefeld", txt:"Moderne restaurant med gode råvarer. Fra reiseplanen."},
+ {a:"Seefeld", k:"Sentrum", n:"Kracherlemoos Seefeld", txt:"Tradisjonell og lun tyrolsk stemning. Fra reiseplanen."},
+ {a:"Seefeld", k:"I bakken", n:"Panoramarestaurant Rosshütte", txt:"Oppe i Rosshütte, nås med standseilbanen. Møtested også for de uten ski."},
+ {a:"Seefeld", k:"I bakken", n:"Sonnenalm Gschwandtkopf", txt:"Rustikk hytte med peis og lokale retter. Solrikt lunsjsted."},
+ {a:"Seefeld", k:"I bakken", n:"Skialm Rosshütte", txt:"Ved dalstasjonen til Rosshütte. Fint å starte eller slutte skidagen."},
+ {a:"Seefeld", k:"Afterski og bar", n:"Sportalm Schirmbar Seefeld", txt:"Paraplybaren og snøbaren ved dalstasjonen til Rosshütte. Koselig afterski."}
+];
+
+const NEAR = [["Restaurant","restaurant"],["Bar","bar"],["Kafé og konditori","cafe"],["Supermarked","supermarket"],["Apotek","Apotheke"],["Minibank","ATM"],["Bensin","gas station"]];
+
+const PHR = [
+ {k:"Hilsen", de:"Grüß Gott", ut:"grys gått", no:"God dag. Det vanlige i Tirol."},
+ {k:"Hilsen", de:"Servus", ut:"sérvus", no:"Hei, og ha det. Uformelt."},
+ {k:"Hilsen", de:"Griaß di", ut:"griass di", no:"Hei til én person, på dialekt."},
+ {k:"Hilsen", de:"Pfiat di", ut:"pfiatt di", no:"Ha det, til én person. «Pfiat eich» til flere."},
+ {k:"Hilsen", de:"Ski Heil!", ut:"sji hail", no:"God tur i bakken! Gammel skihilsen."},
+ {k:"På bar", de:"A Krügerl, bitte", ut:"a krygerl, bitte", no:"En stor øl, en halvliter."},
+ {k:"På bar", de:"A Seidl, bitte", ut:"a saidl, bitte", no:"En liten øl, 0,3 liter."},
+ {k:"På bar", de:"Einen Glühwein, bitte", ut:"ainen glywain, bitte", no:"En gløgg, takk."},
+ {k:"På bar", de:"Jagatee", ut:"jagate", no:"Varm te med rom og krydder. Afterskiens klassiker."},
+ {k:"På bar", de:"Prost!", ut:"prost", no:"Skål!"},
+ {k:"På restaurant", de:"Einen Tisch für vier, bitte", ut:"ainen tisj fyr fir, bitte", no:"Et bord til fire, takk."},
+ {k:"På restaurant", de:"Die Rechnung, bitte", ut:"di rekhnung, bitte", no:"Regningen, takk. «Zahlen, bitte» betyr det samme."},
+ {k:"På restaurant", de:"Zusammen oder getrennt?", ut:"tsusammen åder getrennt", no:"Kelneren spør: sammen eller hver for dere?"},
+ {k:"På restaurant", de:"Stimmt so", ut:"sjtimmt så", no:"Behold vekslepengene. Vanlig tips er å runde opp 5–10 %."},
+ {k:"På restaurant", de:"Mahlzeit!", ut:"maaltsait", no:"Velbekomme, sies ved lunsj."},
+ {k:"Mat", de:"Kaiserschmarrn", ut:"kaiser-sjmarrn", no:"Revet pannekake med melis og plommekompott."},
+ {k:"Mat", de:"Germknödel", ut:"germ-knødel", no:"Stor gjærbolle med plommesyltetøy og vaniljesaus."},
+ {k:"Mat", de:"Tiroler Gröstl", ut:"tiroler grøstl", no:"Pytt i panne med stekt egg på toppen."},
+ {k:"Mat", de:"Kasspatzln", ut:"kass-sjpatsln", no:"Ostespätzle med stekt løk."},
+ {k:"Mat", de:"Speckbrettl", ut:"sjpekk-brettl", no:"Fjøl med tyrolsk spekeskinke, ost og brød."},
+ {k:"I bakken", de:"Einmal Berg und Tal", ut:"ainmal berg unt taal", no:"Tur-retur med heisen, for de uten ski."},
+ {k:"I bakken", de:"Ist die Piste offen?", ut:"ist di piste åffen", no:"Er løypa åpen?"},
+ {k:"I bakken", de:"Wo ist die Talstation?", ut:"vo ist di taal-sjtatsjon", no:"Hvor er dalstasjonen?"},
+ {k:"I bakken", de:"Lawinengefahr", ut:"lavinen-gefaar", no:"Snøskredfare. Ta det alvorlig."},
+ {k:"Morsomme ord", de:"Hoppala!", ut:"håppala", no:"Oisann! Når noen nesten går på trynet."},
+ {k:"Morsomme ord", de:"Gemütlich", ut:"gemytlikh", no:"Koselig. Ordet hele Tirol lever etter."},
+ {k:"Morsomme ord", de:"Leiwand", ut:"laivand", no:"Kjempebra! Mest wiensk, men alle forstår det."},
+ {k:"Morsomme ord", de:"Gaudi", ut:"gaudi", no:"Moro, fest. «Des war a Gaudi!» betyr «det var gøy!»."},
+ {k:"Hjelp", de:"Wo ist die Toilette?", ut:"vo ist di toalette", no:"Hvor er toalettet?"},
+ {k:"Hjelp", de:"Ich brauche einen Arzt", ut:"ikh brauhe ainen artst", no:"Jeg trenger en lege."},
+ {k:"Hjelp", de:"Hilfe!", ut:"hilfe", no:"Hjelp!"}
+];
+
+const BO = [
+ {n:"Kitzbühel: Löw Chalet Suite 1", when:"Torsdag 11. til tirsdag 16. februar, 5 netter", adr:"Hinterstadt 17, 6370 Kitzbühel", rows:[
+   ["Innsjekk","Etter kl. 15"],["Utsjekk","Innen kl. 10"],["Bestilt via","Airbnb, vert Matthew. Kontakt ham i Airbnb-appen."],
+   ["Husregler","Maks 4 gjester, stille kl. 22–07, ingen dyr"],["Betaling","19 582,80 kr trekkes 20.01.2027"],
+   ["Avbestilling","Gratis før 28.01.2027 kl. 15. Delvis refusjon før 04.02.2027 kl. 15."],
+   ["Ta med","Leiligheten har ikke kullosvarsler. Airbnb anbefaler å ta med en bærbar."]]},
+ {n:"Seefeld: Apart Simon Seefeld", when:"Tirsdag 16. til lørdag 20. februar, 4 netter", adr:"Bahnhofstraße 163a, 6100 Seefeld in Tirol", tel:"+43 650 6904016", rows:[
+   ["Innsjekk","Kl. 14–20. Ring verten om nøkkel og tidspunkt."],["Utsjekk","Kl. 10–12"],["Bestilt via","Booking.com, leilighet med balkong, 4 voksne"],
+   ["Pris","1 086 €, inkludert bykskatt 80 € og rengjøring 70 €"],
+   ["Avbestilling","Gratis til 16.01.2027 kl. 23.59. Etter det koster det 936 €."]]}
+];
+
+const FOR = [
+ ["2027-01-16","Siste dag for gratis avbestilling i Seefeld (kl. 23.59)."],
+ ["2027-01-20","Airbnb trekker 19 582,80 kr for Kitzbühel."],
+ ["2027-01-28","Siste dag for gratis avbestilling i Kitzbühel (kl. 15)."],
+ ["","Bestille leiebil på München lufthavn."],
+ ["","Kjøpe vignett for Østerrike, 10 dager."],
+ ["","Bestille bord til valentinsmiddagen 14. februar."],
+ ["","Kjøpe heiskort på nett, KitzSki og Seefeld."]
+];
+const INFO = [
+ {n:"Lege og sykehus", txt:"Kitzbühel har ikke eget sykehus. Nærmeste med akuttmottak er Bezirkskrankenhaus St. Johann in Tirol, Bahnhofstraße 14. Fra Seefeld er nærmeste store sykehus Klinik Innsbruck.", b:[["Sykehuset i St. Johann","Bezirkskrankenhaus St. Johann in Tirol"],["Klinik Innsbruck","Klinik Innsbruck Anichstraße 35"],["Lege nær meg","Arzt near me"],["Apotek nær meg","Apotheke near me"]]},
+ {n:"Fjellredningen i Kitzbühel", txt:"Bergrettung Kitzbühel, Hornweg 23. Fra utenlandsk telefon: +43 512 508802255. I en nødsituasjon ringer dere 140 eller 112."},
+ {n:"Vær", txt:"Værmelding for begge stedene.", l:[["Vær Kitzbühel","https://www.google.com/search?q=v%C3%A6r+Kitzb%C3%BChel"],["Vær Seefeld","https://www.google.com/search?q=v%C3%A6r+Seefeld+in+Tirol"]]},
+ {n:"Pakkeliste", txt:"Pass, førerkort, europeisk helsetrygdkort og reiseforsikring. Hjelm og skibriller. Solkrem og solbriller, sola er sterk i høyden. Ullundertøy. Badetøy til Aquarena og Olympiabad. Bærbar kullosvarsler til Kitzbühel. Stikkontaktene er som hjemme."},
+ {n:"Badstue i Østerrike", txt:"I badstueavdelingene er det vanlig å være uten badetøy. Ta med et stort håndkle å sitte på."},
+ {n:"Penger og tips", txt:"Euro. Kort går nesten overalt, men ha litt kontanter til hyttene og tips. Vanlig tips er å runde opp 5–10 %."},
+ {n:"Vinterferie i Europa", txt:"Uke 7 og 8 er vinterferie i store deler av Europa. Bestill bord til middag på forhånd."}
+];
+
+/* ---------- render ---------- */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const now = new Date();
+const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+const dayMs = 864e5;
+const start = new Date(2027, 1, 11), end = new Date(2027, 1, 20);
+const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const left = Math.round((start - mid) / dayMs);
+$("count").textContent = left > 1 ? left + " dager til avreise" : left === 1 ? "Avreise i morgen!" : mid <= end ? "Dag " + (Math.round((mid - start) / dayMs) + 1) + " av 10" : "Takk for turen!";
+
+const dayCard = (x, id) => `<div class="card day${x.d === today ? " today" : ""}" id="${id}"><small>${esc(x.w)} · ${esc(x.p)}</small><h3>${esc(x.t)}</h3><ul>${x.i.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
+$("days").innerHTML = DAYS.map((x, n) => dayCard(x, "d" + n)).join("");
+const td = DAYS.find(x => x.d === today);
+$("today").innerHTML = td
+ ? `<h2>I dag</h2>${dayCard(td, "dtoday")}`
+ : `<h2>${left > 0 ? "Første dag" : "Turen er over"}</h2>${left > 0 ? dayCard(DAYS[0], "dfirst") : ""}`;
+
+if (GEMINI_URL) { $("gem1").style.display = "block"; $("gemlink").href = GEMINI_URL; }
+$("gemcopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("@dobbel-tullebukk "); $("gemok").textContent = "Kopiert. Lim inn i Gemini og skriv spørsmålet etter."; }
+  catch (e) { $("gemok").textContent = "Fikk ikke kopiert. Skriv @dobbel-tullebukk selv."; }
+});
+
+/* chips helper */
+function chips(box, list, onPick) {
+  const all = ["Alle", ...list];
+  $(box).innerHTML = all.map((c, n) => `<button type="button" class="chip" aria-pressed="${n === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $(box).addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    $(box).querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    onPick(b.dataset.c);
+  });
+}
+
+/* ski */
+const lineKitz = `<div class="card"><h3>Slik henger KitzSki sammen</h3><p class="note">Skjematisk, ikke et kart.</p>
+<div class="line"><div class="stop"><b>Kitzbühel sentrum</b><span>Hahnenkammbahn</span></div><div class="stop"><b>Hahnenkamm og Ehrenbachhöhe</b><span>Hochkitzbühel, Sonnbühel, Streif</span></div><div class="stop"><b>Pengelstein</b><span>3S-banen over dalen</span></div><div class="stop"><b>Jochberg og Wurzhöhe</b><span></span></div><div class="stop"><b>Resterhöhe og Pass Thurn</b><span>Berggasthof Resterhöhe</span></div></div>
+<p><span class="lbl">Eget område:</span> Kitzbüheler Horn, med egen heis fra byen.</p></div>`;
+const lineSee = `<div class="card"><h3>Slik henger Seefeld sammen</h3><p class="note">Skjematisk, ikke et kart.</p>
+<div class="line blue"><div class="stop"><b>Seefeld sentrum</b><span>Standseilbanen</span></div><div class="stop"><b>Rosshütte</b><span>Panoramarestaurant</span></div><div class="stop"><b>Seefelder Joch og Härmelekopf</b><span>Opp til 2 064 moh.</span></div></div>
+<p><span class="lbl">Eget område:</span> Gschwandtkopf, rett ved sentrum. Gratis skibuss mellom.</p></div>`;
+function renderSki(f) {
+  const list = SKI.filter(s => f === "Alle" || s.a === f);
+  let h = "";
+  if (f === "Alle" || f === "Kitzbühel") h += lineKitz;
+  if (f === "Alle" || f === "Seefeld") h += lineSee;
+  h += list.map((s, n) => `<div class="card" id="s${SKI.indexOf(s)}"><span class="tag">${esc(s.a)}</span><span class="tag" style="color:var(--red)">${esc(s.lvl)}</span><h3>${esc(s.n)}</h3><p>${esc(s.txt)}</p><div class="btns"><a class="btn" href="${maps(s.q)}" rel="noopener">Vis i kart</a></div></div>`).join("");
+  h += `<div class="card"><h3>Skikart og forhold</h3><p class="note">Ta skjermbilde av skikartet før dere drar opp, så har dere det uten dekning.</p><div class="btns">${MAPS.map(m => `<a class="btn" href="${m.u}" rel="noopener">${esc(m.n)}</a>`).join("")}</div></div>`;
+  h += PASS.map((p, n) => `<div class="card" id="p${n}"><h3>${esc(p.n)}</h3><p>${esc(p.txt)}</p><div class="btns"><a class="btn" href="${p.u}" rel="noopener">${esc(p.l)}</a></div></div>`).join("");
+  $("skilist").innerHTML = h;
+}
+chips("skichips", ["Kitzbühel", "Seefeld", "Dagstur"], renderSki); renderSki("Alle");
+
+/* mat */
+$("near").innerHTML = NEAR.map(([l, q]) => `<a class="btn${l === "Restaurant" ? " red" : ""}" href="${maps(q + " near me")}" rel="noopener">${esc(l)}</a>`).join("");
+let matA = "Alle";
+function renderMat(f) {
+  const list = FOOD.filter(x => f === "Alle" || x.a === f || x.k === f);
+  $("matlist").innerHTML = list.map(x => `<div class="card place" id="f${FOOD.indexOf(x)}"><span class="tag">${esc(x.a)} · ${esc(x.k)}</span><h3>${esc(x.n)}</h3><p>${esc(x.txt)}</p><div class="btns"><a class="btn" href="${maps(x.n + " " + x.a)}" rel="noopener">Vis i kart</a></div></div>`).join("");
+}
+chips("matchips", ["Kitzbühel", "Seefeld", "Sentrum", "I bakken", "Afterski og bar"], renderMat); renderMat("Alle");
+
+/* bo */
+$("bolist").innerHTML = BO.map((b, n) => `<div class="card" id="b${n}"><h3>${esc(b.n)}</h3><p class="note">${esc(b.when)}</p><p><b>${esc(b.adr)}</b></p>
+<ul style="list-style:none;padding:0">${b.rows.map(r => `<li><span class="lbl">${esc(r[0])}:</span> ${esc(r[1])}</li>`).join("")}${b.tel ? `<li><span class="lbl">Telefon verten:</span> ${esc(b.tel)}</li>` : ""}</ul>
+<div class="btns"><a class="btn red" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.adr)}" rel="noopener">Veibeskrivelse</a>${b.tel ? `<a class="btn" href="tel:${b.tel.replace(/\s/g, "")}">Ring verten</a>` : ""}</div></div>`).join("");
+
+/* info */
+$("infolist").innerHTML = INFO.map((x, n) => `<div class="card" id="i${n}"><h3>${esc(x.n)}</h3><p>${esc(x.txt)}</p>${x.b ? `<div class="btns">${x.b.map(([l, q]) => `<a class="btn" href="${maps(q)}" rel="noopener">${esc(l)}</a>`).join("")}</div>` : ""}${x.l ? `<div class="btns">${x.l.map(([l, u]) => `<a class="btn" href="${u}" rel="noopener">${esc(l)}</a>`).join("")}</div>` : ""}</div>`).join("");
+
+/* før vi drar */
+if (left > 0) {
+  const fd = d => d ? d.slice(8,10) + "." + d.slice(5,7) + "." : "";
+  $("forlist").innerHTML = FOR.filter(f => !f[0] || f[0] >= today).map(f => `<li>${f[0] ? `<span class="lbl">${fd(f[0])}</span> ` : ""}${esc(f[1])}</li>`).join("");
+} else $("for").style.display = "none";
+
+/* språk */
+const syn = "speechSynthesis" in window ? window.speechSynthesis : null;
+function speak(t) {
+  if (!syn) return;
+  try {
+    syn.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    const v = syn.getVoices();
+    u.voice = v.find(x => x.lang === "de-AT") || v.find(x => x.lang && x.lang.startsWith("de")) || null;
+    u.lang = u.voice ? u.voice.lang : "de-DE"; u.rate = .85;
+    syn.speak(u);
+  } catch (e) {}
+}
+const spk = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>`;
+const phCard = (p, id) => `<div class="card ph" ${id ? `id="${id}"` : ""}><span class="de">${esc(p.de)}</span>${syn ? `<button class="say" type="button" data-say="${esc(p.de)}" aria-label="Les opp ${esc(p.de)}">${spk}</button>` : ""}<span class="ut">Uttales: ${esc(p.ut)}</span><span class="no">${esc(p.no)}</span></div>`;
+function renderPh(f) { $("phrases").innerHTML = PHR.filter(p => f === "Alle" || p.k === f).map(p => phCard(p, "w" + PHR.indexOf(p))).join(""); }
+chips("sprchips", [...new Set(PHR.map(p => p.k))], renderPh); renderPh("Alle");
+const dn = Math.floor(mid / dayMs) % PHR.length;
+$("dagens").innerHTML = phCard(PHR[dn]).replace('class="card ph"', 'class="ph"');
+let qi = -1, shown = false;
+function nextQ() { let n; do { n = Math.floor(Math.random() * PHR.length); } while (n === qi && PHR.length > 1); qi = n; shown = false; $("quiz").innerHTML = `<div><div class="big">${esc(PHR[qi].de)}</div><div class="note">Hva betyr det?</div></div>`; }
+$("quiz").addEventListener("click", () => {
+  if (!shown) { shown = true; $("quiz").innerHTML = `<div><div class="big">${esc(PHR[qi].de)}</div><p>${esc(PHR[qi].no)}</p><div class="note">Trykk for neste</div></div>`; speak(PHR[qi].de); }
+  else nextQ();
+});
+nextQ();
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
+
+/* tabs */
+const tabs = ["idag", "ski", "mat", "bo", "sprak", "info"];
+function show(t) {
+  if (!tabs.includes(t)) t = "idag";
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("on", s.id === t));
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.t === t) || a.dataset.t === t && a.setAttribute("aria-current", "page"));
+}
+window.addEventListener("hashchange", () => { show(location.hash.slice(1)); window.scrollTo(0, 0); });
+show(location.hash.slice(1));
+
+/* search */
+const IDX = [
+ ...DAYS.map((x, n) => ({tab:"idag", id:"d" + n, t:x.w + ": " + x.t, s:x.p, x:x.i.join(" ")})),
+ ...SKI.map((x, n) => ({tab:"ski", id:"s" + n, t:x.n, s:"Ski · " + x.a, x:x.txt + " " + x.lvl + " snowboard løype heis"})),
+ ...PASS.map((x, n) => ({tab:"ski", id:"p" + n, t:x.n, s:"Ski", x:x.txt + " heiskort skipass"})),
+ ...FOOD.map((x, n) => ({tab:"mat", id:"f" + n, t:x.n, s:x.a + " · " + x.k, x:x.txt + (x.k === "Afterski og bar" ? " bar øl drikke fest" : " mat restaurant spise middag lunsj")})),
+ ...BO.map((x, n) => ({tab:"bo", id:"b" + n, t:x.n, s:"Bosted", x:x.adr + " " + x.rows.map(r => r.join(" ")).join(" ") + " innsjekk utsjekk adresse leilighet"})),
+ ...PHR.map((x, n) => ({tab:"sprak", id:"w" + n, t:x.de, s:"Språk · " + x.k, x:x.no + " " + x.ut + " ord tysk"})),
+ ...INFO.map((x, n) => ({tab:"info", id:"i" + n, t:x.n, s:"Praktisk", x:x.txt + " " + (x.b || []).map(y => y[0]).join(" ") + (n === 0 ? " apotek medisin lege syk skade legevakt" : "")})),
+ {tab:"bo", id:"fly", t:"Fly", s:"Reise", x:"fly flyet utreise hjemreise München Oslo København flynummer innsjekk avgang SK 1461 SK 661 SK 4760 terminal bagasje SAS"},
+ {tab:"bo", id:"bil", t:"Leiebil", s:"Reise", x:"leiebil bil vinterdekk kjettinger vignett München lufthavn firehjulstrekk"},
+ {tab:"idag", id:"for", t:"Før vi drar", s:"Huskeliste", x:FOR.map(f => f[1]).join(" ") + " frist avbestilling betaling"},
+ {tab:"info", id:"nod", t:"Nødnummer", s:"Praktisk", x:"112 144 140 133 122 ambulanse fjellredning politi brann nød ulykke skade"}
+].map(e => ({...e, f:fold(e.t + " " + e.s + " " + e.x)}));
+const NAMES = {idag:"Dagsplan", ski:"Ski", mat:"Mat", bo:"Reise", sprak:"Språk", info:"Info"};
+$("q").addEventListener("input", () => {
+  const w = fold($("q").value).split(/\s+/).filter(x => x.length > 1);
+  if (!w.length) { $("res").innerHTML = ""; return; }
+  const hits = IDX.filter(e => w.every(x => e.f.includes(x))).slice(0, 12);
+  $("res").innerHTML = hits.length
+   ? hits.map((h, n) => `<button type="button" class="hit" data-n="${IDX.indexOf(h)}"><span class="tag">${NAMES[h.tab]}</span><b>${esc(h.t)}</b><small>${esc(h.s)}</small></button>`).join("")
+   : `<p class="hint">Fant ingenting på det. Prøv et annet ord, eller bruk «Nær oss akkurat nå» under Mat.</p>`;
+});
+$("res").addEventListener("click", e => {
+  const b = e.target.closest(".hit"); if (!b) return;
+  const h = IDX[+b.dataset.n];
+  if (h.tab === "ski") { renderSki("Alle"); $("skichips").querySelectorAll(".chip").forEach((c, n) => c.setAttribute("aria-pressed", n === 0)); }
+  if (h.tab === "mat") { renderMat("Alle"); $("matchips").querySelectorAll(".chip").forEach((c, n) => c.setAttribute("aria-pressed", n === 0)); }
+  if (h.tab === "sprak") { renderPh("Alle"); $("sprchips").querySelectorAll(".chip").forEach((c, n) => c.setAttribute("aria-pressed", n === 0)); }
+  location.hash = h.tab; show(h.tab);
+  $("q").value = ""; $("res").innerHTML = "";
+  setTimeout(() => { const el = $(h.id); if (el) { el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2500); } }, 60);
+});
+}
+</script>
+</body>
+</html>
