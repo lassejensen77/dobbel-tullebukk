@@ -81,10 +81,32 @@ ul{margin:6px 0 0;padding-left:20px}li{margin:0 0 6px}
 .num div{background:var(--ice);border-radius:14px;padding:12px}
 .num b{display:block;font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1;color:var(--red)}
 .note{font-size:14px;color:var(--soft)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
-nav a{display:grid;place-items:center;min-height:60px;text-decoration:none;color:var(--soft);font-size:13px;font-weight:800;padding:6px 2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:grid;place-items:center;min-height:60px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:800;padding:6px 2px}
 nav a svg{width:22px;height:22px;margin-bottom:2px}
 nav a[aria-current=page]{color:var(--red)}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.wx>div{background:var(--ice);border-radius:14px;padding:10px 6px;text-align:center}
+.wx b{display:block;font-size:14px}.wx svg{width:46px;height:46px;display:block;margin:4px auto}
+.wx .t{font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;line-height:1}
+.wx .t span{color:var(--soft);font-size:17px}.wx small{display:block;font-size:13px;color:var(--soft);line-height:1.3}
+.wx .sn{color:#2a7de1;font-weight:800}
+.saldo{text-align:center;background:var(--ink);color:var(--bg);border:0}
+.saldo small{font-weight:800;opacity:.75}.saldo .big{font-size:clamp(30px,8vw,42px);margin:4px 0}
+.saldo p{opacity:.85;font-size:15px}.saldo .btn{background:var(--red);color:#fff}
+.fld{display:block;margin:0 0 12px;font-weight:800}
+.fld input{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld input:focus{outline:3px solid var(--red);outline-offset:1px;border-color:transparent}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.amt .chips{margin:0}
+.ut{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ut:first-child{border-top:0}.ut b{font-size:16px}.ut small{color:var(--soft);font-size:13px}
+.ut .kr{text-align:right;font-weight:800}.ut .kr small{display:block;font-weight:600}
+.grp{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:4px;color:#fff}
+.grp.LAB{background:var(--red)}.grp.JOTO{background:#2a7de1}
+.del{display:block;margin-left:auto;border:0;background:none;color:var(--soft);font:inherit;font-size:13px;font-weight:800;cursor:pointer;min-height:32px;padding:0}
+.del.sure{color:var(--red)}
+.sample{font-size:13px;color:var(--soft);background:var(--ice);border-radius:10px;padding:8px 10px;margin:0 0 14px}
 details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .gem{display:none}
 @media(prefers-reduced-motion:no-preference){.flake{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(340px)}}}
@@ -149,6 +171,17 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 </div>
 
 <section id="idag" data-tab>
+<div class="btns" style="margin:0 0 12px"><button class="btn red" type="button" id="wxbtn" aria-expanded="false" aria-controls="vaer"><span id="wxikon" style="display:inline-flex;margin-right:8px"></span><span id="wxkort">Været</span></button><a class="btn" id="cambtn" href="#" rel="noopener">Webkamera</a></div>
+<div class="card" id="vaer" hidden><h3>Været i <span id="wxsted">Kitzbühel</span></h3>
+<p class="note" id="wxnote"></p>
+<div class="chips" id="wxchips" style="margin:8px 0 0"></div>
+<p class="lbl" id="wxh1" style="margin:12px 0 0">I sentrum</p>
+<div class="wx" id="wx"><div style="grid-column:1/-1">Henter værvarsel …</div></div>
+<div id="wxtopp"><p class="lbl" id="wxh2" style="margin:14px 0 0">På toppen</p>
+<div class="wx" id="wx2"></div></div>
+<h3 style="margin-top:14px">Webkamera</h3>
+<div class="btns" id="cams"></div>
+<p class="note" style="margin-top:10px">Værvarsel fra Open-Meteo, hentet på nytt hver gang appen åpnes. Webkameraene åpner bergfex.</p></div>
 <div class="card gem" id="gem1"><h3>Spør reiseguiden</h3><p>Åpne Gemini og begynn spørsmålet med <b>@dobbel-tullebukk</b>, for eksempel «@dobbel-tullebukk hvor kan vi spise pizza nær oss?». Kommer det opp en liste når du skriver @, velger du dobbel-tullebukk der. Da svarer Gemini ut fra reiseplanen vår. Virker ikke @, prøv / i stedet.</p><div class="btns"><a class="btn red" id="gemlink" href="#" rel="noopener">Åpne Gemini</a><button class="btn" type="button" id="gemcopy">Kopier @dobbel-tullebukk</button></div><p class="note" id="gemok"></p></div>
 <div class="btns" style="margin:0 0 6px"><a class="btn red" href="#ski" data-t="ski">Skikart</a></div>
 <h2 id="ideah">Hva har vi lyst til?</h2>
@@ -213,6 +246,25 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 <div id="phrases"></div>
 </section>
 
+<section id="penger" data-tab>
+<h2>Felleskassa</h2>
+<div class="card saldo"><small>Står nå</small><div class="big" id="saldo">Dere er skuls</div><p id="saldosub"></p>
+<div class="btns" style="justify-content:center"><button class="btn" type="button" id="gjoropp">Gjør opp</button></div>
+<div id="oppgjor"></div></div>
+<div class="card"><h3>Legg inn et utlegg</h3>
+<form id="ny" autocomplete="off">
+<p class="lbl" style="margin:6px 0 6px">Hvem betalte?</p><div class="chips" id="payer"></div>
+<label class="fld" for="hva">Hva var det?<input id="hva" placeholder="For eksempel middag på Rosengarten"></label>
+<div class="amt"><label class="fld" for="belop" style="margin:0">Beløp<input id="belop" inputmode="decimal" placeholder="0,00"></label><div class="chips" id="cur"></div></div>
+<p class="note" id="conv" style="margin:6px 0 12px"></p>
+<p class="lbl" style="margin:0 0 6px">Hvordan deles det?</p><div class="chips" id="split"></div>
+<button class="btn red" type="submit" style="width:100%;justify-content:center">Legg inn</button>
+<p class="note" id="nymsg" role="status" style="margin-top:8px"></p>
+</form></div>
+<div class="card"><h3>Utlegg</h3><p class="note" id="kstatus" role="status"></p><div id="utlegg"></div></div>
+<p class="note">Euro regnes om til kroner med dagens kurs fra Den europeiske sentralbanken når utlegget legges inn, og kursen står på utlegget. Oppgjøret er i kroner.</p>
+</section>
+
 <section id="info" data-tab>
 <h2>Praktisk</h2>
 <div class="card" id="nod"><h3>Nødnummer i Østerrike</h3>
@@ -229,6 +281,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:800;min-height:44px;di
 <a href="#mat" data-t="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v8a2 2 0 002 2v8M10 3v8M18 3c-2 0-3 3-3 7h3v11"/></svg>Mat</a>
 <a href="#bo" data-t="bo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg>Reise</a>
 <a href="#sprak" data-t="sprak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v10H9l-5 4z"/></svg>Språk</a>
+<a href="#penger" data-t="penger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M16 12.5h2M2 10h20"/></svg>Penger</a>
 <a href="#info" data-t="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>Info</a>
 </nav>
 
@@ -556,7 +609,7 @@ nextQ();
 document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
 
 /* tabs */
-const tabs = ["idag", "ski", "mat", "bo", "sprak", "info"];
+const tabs = ["idag", "ski", "mat", "bo", "sprak", "penger", "info"];
 function show(t) {
   if (!tabs.includes(t)) t = "idag";
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("on", s.id === t));
@@ -581,7 +634,7 @@ const IDX = [
  {tab:"idag", id:"for", t:"Før vi drar", s:"Huskeliste", x:FOR.map(f => f[1]).join(" ") + " frist avbestilling betaling"},
  {tab:"info", id:"nod", t:"Nødnummer", s:"Praktisk", x:"112 144 140 133 122 ambulanse fjellredning politi brann nød ulykke skade"}
 ].map(e => ({...e, f:fold(e.t + " " + e.s + " " + e.x)}));
-const NAMES = {idag:"Forslag", ski:"Ski", mat:"Mat", bo:"Reise", sprak:"Språk", info:"Info"};
+const NAMES = {idag:"Forslag", ski:"Ski", mat:"Mat", bo:"Reise", sprak:"Språk", penger:"Penger", info:"Info"};
 $("q").addEventListener("input", () => {
   const w = fold($("q").value).split(/\s+/).filter(x => x.length > 1);
   if (!w.length) { $("res").innerHTML = ""; return; }
@@ -632,6 +685,258 @@ $("res").addEventListener("click", e => {
   $("q").value = ""; $("res").innerHTML = "";
   setTimeout(() => { const el = $(h.id); if (el) { el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2500); } }, 60);
 });
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const now = new Date();
+const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const DOW = ["søn", "man", "tir", "ons", "tor", "fre", "lør"];
+const DOWL = ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"];
+
+/* ---------- Vær og webkamera ---------- */
+const STEDER = {
+  "Kitzbühel": {lat: 47.4467, lon: 12.3923, top: 1700, topn: "Hahnenkamm (1 700 moh.)",
+    cams: [["Hahnenkamm", "https://www.bergfex.at/kitzbuehel-kirchberg/webcams/c2554/"], ["Alle kamera i Kitzbühel", "https://www.bergfex.at/kitzbuehel-kirchberg/webcams/"]]},
+  "Seefeld": {lat: 47.3297, lon: 11.1886, top: 2000, topn: "Rosshütte (2 000 moh.)",
+    cams: [["Seefeld sentrum", "https://www.bergfex.at/seefeld-rosshuette/webcams/c5737/"], ["Rosshütte", "https://www.bergfex.at/seefeld-rosshuette/webcams/c6502/"], ["Seefelder Joch", "https://www.bergfex.at/seefeld-rosshuette/webcams/c16477/"], ["Alle kamera i Seefeld", "https://www.bergfex.at/seefeld-rosshuette/webcams/"]]}
+};
+const harStartet = today >= "2027-02-11" && today <= "2027-02-20";
+const vertStedet = today >= "2027-02-16" && today <= "2027-02-20" ? "Seefeld" : "Kitzbühel";
+const sol = '<circle cx="24" cy="24" r="8" fill="#ffc400"/><g stroke="#ffc400" stroke-width="3" stroke-linecap="round"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M11 37l3.5-3.5M33.5 14.5L37 11"/></g>';
+const sky = (y = 0) => `<path transform="translate(0 ${y})" d="M14 34h22a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-3 16z" fill="#c9dcec" stroke="#6b8aa6" stroke-width="2"/>`;
+const ICON = {
+  sol: sol,
+  halv: '<g transform="translate(-6 -6) scale(.8)">' + sol + '</g>' + sky(4),
+  sky: sky(),
+  take: '<g stroke="#8aa0b4" stroke-width="3" stroke-linecap="round"><path d="M8 18h32M6 26h36M10 34h28"/></g>',
+  regn: sky(-4) + '<g stroke="#2a7de1" stroke-width="3" stroke-linecap="round"><path d="M18 36l-2 6M26 36l-2 6M34 36l-2 6"/></g>',
+  sno: sky(-4) + '<g fill="#2a7de1"><circle cx="17" cy="39" r="2.4"/><circle cx="25" cy="43" r="2.4"/><circle cx="33" cy="39" r="2.4"/></g>',
+  torden: sky(-4) + '<path d="M26 32l-5 8h5l-3 7 8-10h-5l3-5z" fill="#ffc400"/>'
+};
+function wmo(c) {
+  if (c === 0) return ["sol", "Sol"];
+  if (c <= 2) return ["halv", "Lettskyet"];
+  if (c === 3) return ["sky", "Overskyet"];
+  if (c === 45 || c === 48) return ["take", "Tåke"];
+  if ([71, 73, 75, 77, 85, 86].includes(c)) return ["sno", c === 75 || c === 86 ? "Mye snø" : "Snø"];
+  if (c >= 95) return ["torden", "Torden"];
+  if (c >= 51) return ["regn", c >= 80 ? "Regnbyger" : "Regn"];
+  return ["sky", "Skyet"];
+}
+// Været akkurat nå, i fire typer: sol, sky, snø eller regn
+function naa(c) {
+  const k = c.weather_code;
+  if ([71, 73, 75, 77, 85, 86].includes(k) || c.snowfall > 0) return ["sno", "Snø"];
+  if (k >= 51 || c.precipitation > 0) return ["regn", "Regn"];
+  if (k <= 1) return ["sol", "Sol"];
+  return ["sky", "Skyet"];
+}
+const r0 = n => Math.round(n).toString().replace("-", "−");
+const rute = d => d.time.map((t, i) => {
+  let [ic, txt] = wmo(d.weather_code[i]);
+  if (ic === "regn" && d.snowfall_sum[i] >= 1) [ic, txt] = ["sno", "Snøbyger"];
+  const name = i === 0 ? "I dag" : i === 1 ? "I morgen" : DOWL[new Date(t + "T12:00").getDay()];
+  const sn = d.snowfall_sum[i] >= 1 ? `<small class="sn">${r0(d.snowfall_sum[i])} cm nysnø</small>` : "";
+  return `<div><b>${name}</b><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[ic]}</svg><div class="t">${r0(d.temperature_2m_max[i])}° <span>${r0(d.temperature_2m_min[i])}°</span></div><small>${txt}</small>${sn}</div>`;
+}).join("");
+const moh = m => Math.round(m / 10) * 10;
+async function hentVaer(navn, lat, lon, top) {
+  const base = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&timezone=Europe%2FVienna&forecast_days=3&current=weather_code,temperature_2m,snowfall,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum`;
+  $("wxsted").textContent = navn;
+  $("wxh1").textContent = top ? "I sentrum" : "Der du står";
+  $("wx").innerHTML = '<div style="grid-column:1/-1">Henter værvarsel …</div>';
+  $("wxtopp").hidden = !top; $("wx2").innerHTML = "";
+  try {
+    const [a, b] = await Promise.all([fetch(base).then(r => r.json()), top ? fetch(base + "&elevation=" + top.m).then(r => r.json()) : null]);
+    $("wxh1").textContent = (top ? "I sentrum" : "Der du står") + " (" + moh(a.elevation).toLocaleString("nb-NO") + " moh.)";
+    $("wx").innerHTML = rute(a.daily);
+    if (b) { $("wxh2").textContent = "På toppen, " + top.n; $("wx2").innerHTML = rute(b.daily); }
+    if (b && navn === vertStedet) {
+      const [ic, txt] = naa(a.current);
+      $("wxikon").innerHTML = `<svg viewBox="0 0 48 48" width="30" height="30" role="img" aria-label="${txt} nå" style="background:#fff;border-radius:8px">${ICON[ic]}</svg>`;
+      $("wxkort").textContent = "Nå " + r0(a.current.temperature_2m) + "° · toppen " + r0(b.current.temperature_2m) + "°";
+    }
+  } catch (e) {
+    $("wx").innerHTML = '<div style="grid-column:1/-1">Fikk ikke hentet værvarselet. Sjekk dekningen og åpne appen på nytt.</div>';
+    $("wxtopp").hidden = true;
+  }
+}
+function visSted(navn) {
+  const s = STEDER[navn];
+  if (navn === vertStedet) $("cambtn").href = s.cams[0][1];
+  $("cams").innerHTML = s.cams.map(([n, u], i) => `<a class="btn${i === 0 ? " red" : ""}" href="${u}" rel="noopener">${esc(n)}</a>`).join("");
+  hentVaer(navn, s.lat, s.lon, {m: s.top, n: s.topn});
+}
+$("wxnote").textContent = harStartet ? "Der vi bor nå, de neste tre dagene." : "Turen har ikke startet. Viser Kitzbühel, der vi bor først. Fra 16. februar viser den Seefeld.";
+const wxv = ["Kitzbühel", "Seefeld", "Der jeg står"];
+$("wxchips").innerHTML = wxv.map(v => `<button class="chip" type="button" aria-pressed="${v === vertStedet}">${v}</button>`).join("");
+$("wxchips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $("wxchips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  const v = b.textContent;
+  if (v !== "Der jeg står") return visSted(v);
+  if (!navigator.geolocation) { $("wxnote").textContent = "Telefonen gir ikke posisjon her."; return; }
+  $("wxnote").textContent = "Spør telefonen hvor du er …";
+  navigator.geolocation.getCurrentPosition(p => {
+    $("wxnote").textContent = "Der telefonen er akkurat nå.";
+    hentVaer("der du står", p.coords.latitude, p.coords.longitude, null);
+  }, () => { $("wxnote").textContent = "Fikk ikke posisjonen. Tillat posisjon for nettsiden, eller velg stedet."; }, {timeout: 10000});
+});
+visSted(vertStedet);
+$("wxbtn").addEventListener("click", () => {
+  const open = $("vaer").hidden;
+  $("vaer").hidden = !open; $("wxbtn").setAttribute("aria-expanded", open);
+});
+
+/* ---------- Felleskassa ---------- */
+const GR = ["LAB", "JOTO"];
+const other = g => g === "LAB" ? "JOTO" : "LAB";
+const KEY = "tb-penger-forhandsvisning";
+const EKSEMPEL = [
+  {id: "e1", d: "2027-02-11", g: "LAB", hva: "Leiebil München, 10 dager", b: 6480, c: "NOK", k: 1, s: "likt"},
+  {id: "e2", d: "2027-02-11", g: "JOTO", hva: "Vignett og bensin", b: 96.4, c: "EUR", k: 10.65, s: "likt"},
+  {id: "e3", d: "2027-02-12", g: "LAB", hva: "Spar, mat til hytta", b: 74.3, c: "EUR", k: 10.65, s: "likt"},
+  {id: "e4", d: "2027-02-12", g: "JOTO", hva: "Middag på Rosengarten", b: 186, c: "EUR", k: 10.65, s: "likt"},
+  {id: "e5", d: "2027-02-13", g: "LAB", hva: "Gløgg til JOTO på Hahnenkamm", b: 14, c: "EUR", k: 10.65, s: "andre"}
+];
+// Felles lagring: Google-skriptet på privatkontoen (kassa/Kode.gs). Tom adresse = bare på denne telefonen.
+const SYNC = "https://script.google.com/macros/s/AKfycbwOHjYjibQ8sbzdm_wZtU1T4wjUeoeDCTdZI630R3vG5qVHlx1W1JvaXt-tRwQLnPH0/exec";
+const CK = "tb-kassa", QK = "tb-kassa-ko";
+let server = SYNC ? store.get(CK, []) : store.get(KEY, EKSEMPEL);
+let ko = SYNC ? store.get(QK, []) : [];
+let list = [];
+let sist = null;
+function vis() {
+  let l = server.slice();
+  for (const o of ko) {
+    if (o.op === "legg" && !l.some(x => x.id === o.x.id)) l.push(o.x);
+    if (o.op === "slett") l = l.filter(x => x.id !== o.id);
+  }
+  return l;
+}
+function status(t) { $("kstatus").textContent = t; }
+function lagre(op) {
+  if (!SYNC) {
+    if (op.op === "legg") server.push(op.x); else server = server.filter(x => x.id !== op.id);
+    store.set(KEY, server); list = vis(); draw(); return;
+  }
+  ko.push(op); store.set(QK, ko); list = vis(); draw(); flush();
+}
+let opptatt = false;
+async function flush() {
+  if (!SYNC || opptatt) return;
+  opptatt = true;
+  try {
+    while (ko.length) {
+      const j = await fetch(SYNC, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(ko[0])}).then(r => r.json());
+      if (j.ok) { server = j.liste; store.set(CK, server); sist = new Date(); }
+      else status("Ble ikke lagret: " + (j.feil || "ukjent feil") + ".");
+      ko.shift(); store.set(QK, ko);
+    }
+    oppdatert();
+  } catch (e) {
+    status("Ikke kontakt akkurat nå. " + ko.length + (ko.length === 1 ? " endring venter" : " endringer venter") + " og lagres når telefonen har nett.");
+  }
+  opptatt = false;
+  list = vis(); draw();
+}
+function oppdatert() { if (sist) status("Felles for alle fire. Oppdatert kl. " + pad(sist.getHours()) + "." + pad(sist.getMinutes()) + "."); }
+async function hent() {
+  if (!SYNC) return;
+  try {
+    const j = await fetch(SYNC).then(r => r.json());
+    if (j.ok) { server = j.liste; store.set(CK, server); sist = new Date(); oppdatert(); }
+  } catch (e) { if (!ko.length) status("Ikke kontakt akkurat nå. Viser det som sist ble hentet."); }
+  list = vis(); draw(); flush();
+}
+let kurs = store.get(KEY + "-kurs", {v: 10.65, d: "2026-12-21", ok: false});
+fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=NOK").then(r => r.json()).then(j => {
+  if (j && j.rates && j.rates.NOK) { kurs = {v: j.rates.NOK, d: j.date, ok: true}; store.set(KEY + "-kurs", kurs); conv(); }
+}).catch(() => {});
+const kr = n => Math.round(n).toLocaleString("nb-NO").replace(/\s/g, "\u00a0") + "\u00a0kr";
+const eur = n => n.toLocaleString("nb-NO", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "\u00a0€";
+const nok = x => x.c === "EUR" ? x.b * x.k : x.b;
+const dato = d => { const t = new Date(d + "T12:00"); return DOW[t.getDay()] + " " + pad(t.getDate()) + "." + pad(t.getMonth() + 1); };
+
+let payer = store.get(KEY + "-meg", "LAB"), cur = "EUR", split = "likt";
+function chipRow(id, opts, val, set) {
+  const box = $(id);
+  const draw = v => box.innerHTML = opts.map(([k, l]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === v}">${l}</button>`).join("");
+  draw(val);
+  box.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { set(b.dataset.k); draw(b.dataset.k); } });
+}
+chipRow("payer", [["LAB", "LAB"], ["JOTO", "JOTO"]], payer, v => { payer = v; store.set(KEY + "-meg", v); drawSplit(); });
+chipRow("cur", [["EUR", "€ euro"], ["NOK", "kr"]], cur, v => { cur = v; conv(); });
+function drawSplit() {
+  $("split").innerHTML = [["likt", "Likt på begge par"], ["andre", "Alt på " + other(payer)]].map(([k, l]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === split}">${l}</button>`).join("");
+}
+$("split").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { split = b.dataset.k; drawSplit(); } });
+drawSplit();
+const tall = () => parseFloat(($("belop").value || "").replace(/\s/g, "").replace(",", "."));
+function conv() {
+  const n = tall();
+  const k = kurs.v.toLocaleString("nb-NO", {maximumFractionDigits: 2});
+  $("conv").textContent = cur !== "EUR" ? "" : (n > 0 ? eur(n) + " blir " + kr(n * kurs.v) + ". " : "") + "Kurs " + k + (kurs.ok ? " (" + dato(kurs.d) + ")." : ", sist kjente kurs; oppdateres når telefonen har nett.");
+}
+$("belop").addEventListener("input", conv); conv();
+
+function saldo() {
+  // positiv: JOTO skylder LAB
+  let s = 0, brukt = 0, ut = {LAB: 0, JOTO: 0};
+  for (const x of list) {
+    const v = nok(x);
+    if (x.s === "oppgjor") { s += x.g === "JOTO" ? -v : v; continue; }
+    brukt += v; ut[x.g] += v;
+    const del = x.s === "andre" ? v : v / 2;
+    s += x.g === "LAB" ? del : -del;
+  }
+  return {s, brukt, ut};
+}
+function draw() {
+  const {s, brukt, ut} = saldo();
+  const r = Math.round(s);
+  $("saldo").textContent = r === 0 ? "Dere er skuls" : (r > 0 ? "JOTO skylder LAB " : "LAB skylder JOTO ") + kr(Math.abs(r));
+  $("saldosub").textContent = "Brukt til sammen " + kr(brukt) + ". LAB har lagt ut " + kr(ut.LAB) + ", JOTO " + kr(ut.JOTO) + ".";
+  $("gjoropp").hidden = r === 0;
+  $("utlegg").innerHTML = list.length ? list.slice().reverse().map(x => {
+    const v = nok(x);
+    const sub = x.s === "oppgjor" ? "Oppgjør" : x.s === "andre" ? "Alt på " + other(x.g) : "Delt likt";
+    const ek = x.c === "EUR" ? `<small>${eur(x.b)} · kurs ${x.k.toLocaleString("nb-NO", {maximumFractionDigits: 2})}</small>` : "";
+    return `<div class="ut"><div><span class="grp ${x.g}">${x.g}</span><b>${esc(x.hva)}</b><br><small>${dato(x.d)} · ${sub}</small></div><div class="kr">${kr(v)}${ek}<button class="del" type="button" data-id="${esc(x.id)}">Slett</button></div></div>`;
+  }).join("") : '<p class="note">Ingen utlegg ennå.</p>';
+}
+$("utlegg").addEventListener("click", e => {
+  const b = e.target.closest(".del"); if (!b) return;
+  if (!b.classList.contains("sure")) { b.classList.add("sure"); b.textContent = "Trykk igjen for å slette"; setTimeout(() => { if (b.isConnected) { b.classList.remove("sure"); b.textContent = "Slett"; } }, 4000); return; }
+  lagre({op: "slett", id: b.dataset.id});
+});
+$("ny").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = tall(), hva = $("hva").value.trim();
+  if (!(n > 0)) { $("nymsg").textContent = "Skriv inn beløpet."; $("belop").focus(); return; }
+  lagre({op: "legg", x: {id: "u" + Date.now(), d: today, g: payer, hva: hva || "Utlegg", b: n, c: cur, k: cur === "EUR" ? kurs.v : 1, s: split}});
+  $("hva").value = ""; $("belop").value = ""; conv();
+  $("nymsg").textContent = "Lagt inn: " + (hva || "Utlegg") + ", " + (cur === "EUR" ? eur(n) : kr(n)) + ".";
+});
+$("gjoropp").addEventListener("click", () => {
+  const r = Math.round(saldo().s); if (!r) return;
+  const fra = r > 0 ? "JOTO" : "LAB", til = other(fra);
+  $("oppgjor").innerHTML = `<p style="margin-top:12px"><b>${fra} vippser ${til} ${kr(Math.abs(r))}.</b></p><p>Når det er betalt, trykk under, så står kassa på null.</p><div class="btns" style="justify-content:center"><button class="btn red" type="button" id="betalt">${fra} har betalt</button></div>`;
+  $("betalt").addEventListener("click", () => {
+    $("oppgjor").innerHTML = "";
+    lagre({op: "legg", x: {id: "o" + Date.now(), d: today, g: fra, hva: fra + " betalte " + til, b: Math.abs(r), c: "NOK", k: 1, s: "oppgjor"}});
+  });
+});
+list = vis(); draw();
+hent();
+addEventListener("hashchange", () => { if (location.hash === "#penger") hent(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && location.hash === "#penger") hent(); });
 }
 </script>
 </body>
